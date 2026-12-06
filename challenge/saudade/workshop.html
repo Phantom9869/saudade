@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saudade workshop: build your happy place</title>
+<style>
+ body{font:17px/1.5 system-ui,sans-serif;background:#1d1812;color:#f5ecdf;margin:0 auto;max-width:860px;padding:16px}
+ h1{font-size:1.5em;margin:.2em 0} h2{font-size:1.15em;margin:0 0 .4em}
+ section{background:#2b2118;border-radius:10px;padding:14px 16px;margin:12px 0}
+ label{display:block;margin:.6em 0 .2em;font-weight:600} small,.note{color:#cbbba5}
+ input[type=text],textarea,select{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:6px;border:1px solid #7a6650;background:#fffaf2;color:#1d1812}
+ button{font:inherit;font-weight:600;padding:8px 16px;margin-top:10px;border:0;border-radius:6px;background:#f0e442;color:#1d1812;cursor:pointer}
+ button:focus-visible,input:focus-visible{outline:3px solid #56b4e9;outline-offset:2px}
+ .item{display:flex;gap:8px;align-items:center;margin:4px 0} .item input[type=text]{flex:1}
+ #status{padding:8px 12px;border-radius:6px;background:#3a2d20} #msg{min-height:1.5em;font-weight:600}
+ iframe{width:100%;height:560px;border:0;border-radius:8px;background:#000}
+ ul{margin:.3em 0;padding-left:1.2em} .M{color:#56b4e9} .Y{color:#3ddc97} .S{color:#ff9a52}
+</style></head><body>
+<h1>Build your happy place</h1>
+<p id="status" role="status">Checking which helper is connected...</p>
+
+<section id="s1"><h2>1. Tell me about it</h2>
+ <label for="place">Where is your happy place?</label><input type="text" id="place" placeholder="My grandmother's kitchen in Goa">
+ <label for="who">Who is there? <small>(optional)</small></label><input type="text" id="who" placeholder="my grandmother">
+ <label for="object">One special thing there <small>(optional)</small></label><input type="text" id="object" placeholder="the blue radio">
+ <label for="feeling">How does it feel? <small>(optional)</small></label><input type="text" id="feeling" placeholder="warm and safe">
+ <label for="setting">What kind of place is it?</label>
+ <select id="setting"><option value="">Let the computer guess</option><option value="real_place">A real town or city</option>
+  <option value="personal_place">A personal place (a home, a room)</option><option value="imaginary">An imaginary world</option></select>
+</section>
+
+<section id="s2"><h2>2. A photo or drawing <small>(optional)</small></h2>
+ <p class="note" id="photoNote"></p>
+ <input type="file" id="photo" accept="image/*" aria-label="Choose a photo or drawing"> <button id="read">Look at my photo</button>
+ <p class="note">Is this what's in your picture? Untick anything wrong, fix the words, or add what was missed.</p>
+ <div id="items"></div><button id="addItem" type="button">+ Add something</button>
+</section>
+
+<section id="s3"><h2>3. Your game</h2>
+ <label id="facWrap" hidden><input type="checkbox" id="fac"> A facilitator has read this with me and it is okay to continue</label>
+ <button id="build">Build my game</button>
+ <p id="msg" aria-live="polite"></p>
+ <iframe id="game" title="Your game" hidden></iframe>
+ <div id="after" hidden>
+  <label for="change">Want to change something? Say it in your own words</label>
+  <input type="text" id="change" placeholder="the mango tree was by the gate">
+  <button id="apply">Change it</button>
+  <p class="note">Where things came from: <span class="M">M from your memory</span> · <span class="Y">Y you added or changed</span> · <span class="S">+ added by the computer</span></p>
+  <ul id="elements"></ul>
+  <h2>Changes so far</h2><ul id="log"></ul>
+ </div>
+</section>
+<script>
+const $ = id => document.getElementById(id);
+let session = null, describer = null;
+const post = (url, body) => fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(r => r.json());
+
+fetch('/api/status').then(r => r.json()).then(s => {
+  const p = s.provider;
+  $('status').textContent = !p ? 'No AI model connected: everything runs on built-in rules on this computer. Photo reading is off, but you can type what is in a photo below.'
+    : p.cloud ? `Free model connected: ${p.name} (${p.vision_model}). Photos you choose are sent to ${p.name} to be read.`
+    : `Local model connected: ${p.vision_model} via ${p.name}. Photos stay on this computer.`;
+  $('photoNote').textContent = p ? 'The computer will list what it sees, and you decide what stays.' : 'Type the things in your photo with "+ Add something".';
+  $('read').disabled = !p;
+});
+
+function addItem(text, ok) {
+  const row = document.createElement('div'); row.className = 'item';
+  row.innerHTML = '<input type="checkbox" aria-label="keep this"><input type="text" aria-label="item">';
+  row.children[0].checked = ok !== false; row.children[1].value = text || '';
+  $('items').append(row); return row;
+}
+$('addItem').onclick = () => { const r = addItem('', true); r.dataset.typed = '1'; r.children[1].focus(); };   // typed by the person, not seen by the model
+
+// Shrink the photo in the browser first (max 1024 px). Re-drawing it on a canvas also drops hidden data such as GPS location.
+function shrink(file) {
+  return new Promise((ok, bad) => { const img = new Image(); img.onload = () => {
+    const k = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    ok(c.toDataURL('image/jpeg', 0.85)); }; img.onerror = bad; img.src = URL.createObjectURL(file); });
+}
+$('read').onclick = async () => {
+  const f = $('photo').files[0]; if (!f) { $('msg').textContent = 'Choose a photo first.'; return; }
+  $('msg').textContent = 'Looking at your photo...';
+  const r = await post('/api/photo', {image: await shrink(f)});
+  if (r.error) { $('msg').textContent = r.error; return; }
+  describer = `${r.provider} ${r.model}, confirmed by participant`;
+  $('items').replaceChildren(); r.items.forEach(i => addItem(i.text, i.ok));
+  $('msg').textContent = `I think I see ${r.items.length} things. Please check them.`;
+};
+
+function show(r) {
+  $('elements').replaceChildren(...r.elements.map(e => { const li = document.createElement('li');
+    const k = e.origin === 'from_memory' ? 'M' : e.origin === 'edited_by_participant' ? 'Y' : 'S';
+    li.className = k; li.textContent = `${k === 'S' ? '+' : k} ${e.name}` + (e.input && e.input !== 'text' ? ` (from your ${e.input})` : ''); return li; }));
+  $('log').replaceChildren(...r.edits.map(e => { const li = document.createElement('li');
+    li.textContent = `#${e.n} "${e.text}" → ${e.result} (understood by ${e.how})`; return li; }));
+  $('game').src = `/game/${session}?v=${Date.now()}`; $('game').hidden = false; $('after').hidden = false;
+}
+$('build').onclick = async () => {
+  const answers = Object.fromEntries(['place', 'who', 'object', 'feeling'].map(k => [k, $(k).value]));
+  const kept = [...$('items').children].filter(r => r.children[0].checked && r.children[1].value.trim());
+  const photo_items = kept.filter(r => !r.dataset.typed).map(r => r.children[1].value.trim()), typed_items = kept.filter(r => r.dataset.typed).map(r => r.children[1].value.trim());
+  $('msg').textContent = 'Building and checking your world...';
+  const r = await post('/api/build', {answers, photo_items, typed_items, photo_describer: describer, setting: $('setting').value, facilitator_ok: $('fac').checked});
+  if (r.error || r.status !== 'ok') { $('msg').textContent = r.error || r.message; $('facWrap').hidden = r.status !== 'needs_human'; return; }
+  session = r.session; $('msg').textContent = `Your world is ready (checked in ${r.attempts} round${r.attempts > 1 ? 's' : ''}). Walk with the arrow keys.`; show(r);
+};
+$('apply').onclick = async () => {
+  const r = await post('/api/change', {session, text: $('change').value});
+  $('msg').textContent = r.error || r.message; if (r.elements) show(r); if (r.status === 'ok') $('change').value = '';
+};
+</script></body></html>
