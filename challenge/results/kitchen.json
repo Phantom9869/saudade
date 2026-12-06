@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "memory": "My grandmother's kitchen in Goa: the blue table, mango jam, the radio playing old songs",
+  "setting": "real_place",
+  "theme": {
+    "name": "warm",
+    "bg": "#2b2118",
+    "floor": [
+      "#d9b98a",
+      "#cfae7e"
+    ],
+    "tint": "#ffb347",
+    "accent": "#f0e442",
+    "extra_areas": [
+      "Courtyard",
+      "Garden"
+    ],
+    "decor": [
+      "potted plant",
+      "woven mat",
+      "wall clock"
+    ]
+  },
+  "title": "Grandmother's kitchen, Goa",
+  "grid": {
+    "w": 23,
+    "h": 12
+  },
+  "areas": [
+    {
+      "id": "area1",
+      "name": "Grandmother's kitchen",
+      "rect": [
+        1,
+        1,
+        12,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "grandmother's kitchen",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "area2",
+      "name": "Courtyard",
+      "rect": [
+        14,
+        1,
+        8,
+        10
+      ],
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "second area so the keepsake has to be fetched",
+        "status": "adopted"
+      }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door1",
+      "pos": [
+        13,
+        6
+      ],
+      "connects": [
+        "area1",
+        "area2"
+      ],
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "connects two areas",
+        "status": "adopted"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "grandmother",
+      "name": "Grandmother",
+      "kind": "host",
+      "area": "area1",
+      "pos": [
+        5,
+        5
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "grandmother",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "mango-jam",
+      "name": "Mango jam",
+      "kind": "keepsake",
+      "area": "area2",
+      "pos": [
+        14,
+        1
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": false,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "mango jam",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "blue-table",
+      "name": "Blue table",
+      "kind": "furniture",
+      "area": "area1",
+      "pos": [
+        8,
+        8
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "blue table",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "kind": "item",
+      "area": "area1",
+      "pos": [
+        8,
+        6
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "radio",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "woven-mat",
+      "name": "Woven mat",
+      "kind": "decor",
+      "area": "area2",
+      "pos": [
+        18,
+        2
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "fills an empty area",
+        "status": "adopted"
+      }
+    }
+  ],
+  "spawn": [
+    1,
+    10
+  ],
+  "goal": {
+    "keepsake": "mango-jam",
+    "host": "grandmother"
+  },
+  "hint_line": "I miss my mango jam. Could you look in the Courtyard?",
+  "win_line": "You found it! Thank you for bringing it back.",
+  "dropped": [
+    {
+      "name": "Stacked crates",
+      "stem": "Stacked crates",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    }
+  ],
+  "generator": "rule",
+  "inputs": [
+    {
+      "kind": "text",
+      "path": null,
+      "describer": "typed",
+      "text": "My grandmother's kitchen in Goa: the blue table, mango jam, the radio playing old songs"
+    }
+  ],
+  "guardrail": {
+    "verdict": "ok",
+    "human_approved": false
+  },
+  "fidelity": {
+    "concrete_nouns": [
+      "kitchen",
+      "grandmother",
+      "table",
+      "jam",
+      "radio",
+      "goa"
+    ],
+    "present": [
+      "kitchen",
+      "grandmother",
+      "table",
+      "jam",
+      "radio",
+      "goa"
+    ],
+    "dropped": [],
+    "silently_missing": [],
+    "abstract_skipped": [
+      "song"
+    ],
+    "unclassified_words": [
+      "playing"
+    ],
+    "ok": true
+  },
+  "verification": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "errors": [
+          "overlap",
+          "door_blocked",
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "blue-table overlaps radio",
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "77 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 2,
+        "errors": [
+          "door_blocked",
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "77 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 3,
+        "errors": [
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "keepsake cannot be reached from spawn",
+          "1 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 4,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "solution_keys": [
+      "w",
+      "w",
+      "w",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "w",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "w",
+      "w",
+      "w",
+      "w",
+      "w",
+      "s",
+      "s",
+      "s",
+      "s",
+      "s",
+      "a",
+      "a",
+      "w",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a"
+    ]
+  }
+}

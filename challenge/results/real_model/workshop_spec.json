@@ -1,0 +1,521 @@
+{
+ "version": 1,
+ "memory": "My aunt's kitchen in Goa, with my aunt, the steel tiffin. It feels calm. There is the mango tree. There is the red gas cylinder, the metal window frame, the pink plastic container, the metal pots, the wooden broom.",
+ "setting": "personal_place",
+ "theme": {
+  "name": "warm",
+  "bg": "#2b2118",
+  "floor": [
+   "#d9b98a",
+   "#cfae7e"
+  ],
+  "tint": "#ffb347",
+  "accent": "#f0e442",
+  "extra_areas": [
+   "Courtyard",
+   "Garden"
+  ],
+  "decor": [
+   "potted plant",
+   "woven mat",
+   "wall clock"
+  ]
+ },
+ "title": "Aunt's kitchen, Goa",
+ "grid": {
+  "w": 23,
+  "h": 12
+ },
+ "areas": [
+  {
+   "id": "area1",
+   "name": "Aunt's kitchen",
+   "rect": [
+    1,
+    1,
+    12,
+    10
+   ],
+   "provenance": {
+    "origin": "from_memory",
+    "source": "aunt's kitchen",
+    "status": "adopted",
+    "input": "text",
+    "also_in": []
+   }
+  },
+  {
+   "id": "area2",
+   "name": "Back yard",
+   "rect": [
+    14,
+    1,
+    8,
+    10
+   ],
+   "provenance": {
+    "origin": "edited_by_participant",
+    "source": "rename Courtyard to Back yard",
+    "status": "adopted",
+    "change": 3,
+    "renamed_from": "Courtyard"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "door1",
+   "pos": [
+    13,
+    6
+   ],
+   "connects": [
+    "area1",
+    "area2"
+   ],
+   "provenance": {
+    "origin": "added_by_system",
+    "source": "connects two areas",
+    "status": "adopted"
+   }
+  }
+ ],
+ "objects": [
+  {
+   "id": "aunt",
+   "name": "Aunt",
+   "kind": "host",
+   "area": "area1",
+   "pos": [
+    5,
+    2
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "aunt",
+    "status": "adopted",
+    "input": "text",
+    "also_in": []
+   }
+  },
+  {
+   "id": "steel-tiffin",
+   "name": "Steel tiffin",
+   "kind": "keepsake",
+   "area": "area2",
+   "pos": [
+    18,
+    5
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": false,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "steel tiffin",
+    "status": "adopted",
+    "input": "text",
+    "also_in": []
+   }
+  },
+  {
+   "id": "mango-tree",
+   "name": "Mango tree",
+   "kind": "furniture",
+   "area": "area1",
+   "pos": [
+    2,
+    5
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "mango tree",
+    "status": "adopted",
+    "input": "text",
+    "also_in": []
+   }
+  },
+  {
+   "id": "red-gas-cylinder",
+   "name": "Red gas cylinder",
+   "kind": "item",
+   "area": "area1",
+   "pos": [
+    8,
+    8
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "red gas cylinder",
+    "status": "adopted",
+    "input": "image",
+    "also_in": []
+   }
+  },
+  {
+   "id": "metal-window-frame",
+   "name": "Metal window frame",
+   "kind": "item",
+   "area": "area1",
+   "pos": [
+    8,
+    2
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "metal window frame",
+    "status": "adopted",
+    "input": "image",
+    "also_in": []
+   }
+  },
+  {
+   "id": "pink-plastic-container",
+   "name": "Pink plastic container",
+   "kind": "item",
+   "area": "area2",
+   "pos": [
+    18,
+    2
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "pink plastic container",
+    "status": "adopted",
+    "input": "image",
+    "also_in": []
+   }
+  },
+  {
+   "id": "metal-pots",
+   "name": "Metal pots",
+   "kind": "item",
+   "area": "area2",
+   "pos": [
+    15,
+    8
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "metal pots",
+    "status": "adopted",
+    "input": "image",
+    "also_in": []
+   }
+  },
+  {
+   "id": "wooden-broom",
+   "name": "Wooden broom",
+   "kind": "item",
+   "area": "area1",
+   "pos": [
+    8,
+    6
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "from_memory",
+    "source": "wooden broom",
+    "status": "adopted",
+    "input": "image",
+    "also_in": [],
+    "moved_by_participant": 1
+   }
+  },
+  {
+   "id": "swing",
+   "name": "Swing",
+   "kind": "furniture",
+   "area": "area1",
+   "pos": [
+    2,
+    3
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "edited_by_participant",
+    "source": "there was a swing by the mango tree",
+    "status": "adopted",
+    "change": 2
+   }
+  },
+  {
+   "id": "bicycle",
+   "name": "Bicycle",
+   "kind": "item",
+   "area": "area1",
+   "pos": [
+    7,
+    1
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "solid": true,
+   "provenance": {
+    "origin": "edited_by_participant",
+    "source": "can the bicycle go near the window",
+    "status": "adopted",
+    "change": 5
+   }
+  }
+ ],
+ "spawn": [
+  1,
+  10
+ ],
+ "goal": {
+  "keepsake": "steel-tiffin",
+  "host": "aunt"
+ },
+ "hint_line": "I miss my steel tiffin. Could you look in the Courtyard?",
+ "win_line": "You found it! Thank you for bringing it back.",
+ "dropped": [],
+ "generator": "rule",
+ "inputs": [
+  {
+   "kind": "text",
+   "path": null,
+   "describer": "typed",
+   "text": "My aunt's kitchen in Goa, with my aunt, the steel tiffin. It feels calm. There is the mango tree."
+  },
+  {
+   "kind": "image",
+   "path": null,
+   "describer": "ollama gemma3, confirmed by participant",
+   "text": "There is the red gas cylinder, the metal window frame, the pink plastic container, the metal pots, the wooden broom"
+  }
+ ],
+ "guardrail": {
+  "verdict": "ok",
+  "human_approved": false
+ },
+ "fidelity": {
+  "concrete_nouns": [
+   "kitchen",
+   "aunt",
+   "tiffin",
+   "tree",
+   "cylinder",
+   "frame",
+   "container",
+   "pot",
+   "broom",
+   "goa"
+  ],
+  "present": [
+   "kitchen",
+   "aunt",
+   "tiffin",
+   "tree",
+   "cylinder",
+   "frame",
+   "container",
+   "pot",
+   "broom",
+   "goa"
+  ],
+  "dropped": [],
+  "silently_missing": [],
+  "abstract_skipped": [],
+  "unclassified_words": [
+   "calm",
+   "feels"
+  ],
+  "ok": true
+ },
+ "verification": {
+  "passed": true,
+  "attempts": [
+   {
+    "attempt": 1,
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "attempt": 1,
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "attempt": 1,
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "attempt": 1,
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "attempt": 1,
+    "errors": [],
+    "warnings": []
+   }
+  ],
+  "solution_keys": [
+   "w",
+   "w",
+   "w",
+   "d",
+   "d",
+   "d",
+   "d",
+   "d",
+   "d",
+   "d",
+   "d",
+   "w",
+   "d",
+   "d",
+   "d",
+   "d",
+   "d",
+   "w",
+   "d",
+   "d",
+   "d",
+   "d",
+   "s",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "w",
+   "w",
+   "w",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "w",
+   "a",
+   "a"
+  ]
+ },
+ "edits": [
+  {
+   "n": 1,
+   "text": "can the broom stand next to the gas cylinder",
+   "how": "ollama gemma3",
+   "op": {
+    "op": "move",
+    "target": "wooden-broom",
+    "near": "red-gas-cylinder"
+   },
+   "result": "applied",
+   "attempts": [
+    {
+     "attempt": 1,
+     "errors": [],
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "text": "there was a swing by the mango tree",
+   "how": "ollama gemma3",
+   "op": {
+    "op": "add",
+    "near": "mango-tree",
+    "name": "swing"
+   },
+   "result": "applied",
+   "attempts": [
+    {
+     "attempt": 1,
+     "errors": [],
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "text": "rename Courtyard to Back yard",
+   "how": "ollama gemma3",
+   "op": {
+    "op": "rename",
+    "target": "area2",
+    "name": "Back yard"
+   },
+   "result": "applied",
+   "attempts": [
+    {
+     "attempt": 1,
+     "errors": [],
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "text": "remove the woven mat",
+   "how": "rules (model answer {\"op\": \"remove\", \"target\": \"woven-mat\"} failed the checks)",
+   "op": null,
+   "result": "not_understood"
+  },
+  {
+   "n": 5,
+   "text": "can the bicycle go near the window",
+   "how": "rules (model answer {\"op\": \"move\", \"target\": \"metal-window-frame\", \"near\": \"bicycle\"} failed the checks)",
+   "op": {
+    "op": "add",
+    "name": "bicycle",
+    "near": "metal-window-frame"
+   },
+   "result": "applied",
+   "attempts": [
+    {
+     "attempt": 1,
+     "errors": [],
+     "warnings": []
+    }
+   ]
+  }
+ ]
+}

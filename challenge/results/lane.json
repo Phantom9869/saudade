@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "memory": "The lane outside my childhood home: a neem tree, uncle's chai stall, my red bicycle, and the cricket ball we always lost.",
+  "setting": "personal_place",
+  "theme": {
+    "name": "warm",
+    "bg": "#2b2118",
+    "floor": [
+      "#d9b98a",
+      "#cfae7e"
+    ],
+    "tint": "#ffb347",
+    "accent": "#f0e442",
+    "extra_areas": [
+      "Courtyard",
+      "Garden"
+    ],
+    "decor": [
+      "potted plant",
+      "woven mat",
+      "wall clock"
+    ]
+  },
+  "title": "Lane",
+  "grid": {
+    "w": 23,
+    "h": 12
+  },
+  "areas": [
+    {
+      "id": "area1",
+      "name": "Lane",
+      "rect": [
+        1,
+        1,
+        12,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "lane",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "area2",
+      "name": "Childhood home",
+      "rect": [
+        14,
+        1,
+        8,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "childhood home",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door1",
+      "pos": [
+        13,
+        6
+      ],
+      "connects": [
+        "area1",
+        "area2"
+      ],
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "connects two areas",
+        "status": "adopted"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "uncle",
+      "name": "Uncle",
+      "kind": "host",
+      "area": "area1",
+      "pos": [
+        8,
+        2
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "uncle",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "cricket-ball",
+      "name": "Cricket ball",
+      "kind": "keepsake",
+      "area": "area2",
+      "pos": [
+        14,
+        1
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": false,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "cricket ball",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "neem-tree",
+      "name": "Neem tree",
+      "kind": "furniture",
+      "area": "area1",
+      "pos": [
+        8,
+        5
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "neem tree",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "chai-stall",
+      "name": "Chai stall",
+      "kind": "furniture",
+      "area": "area1",
+      "pos": [
+        8,
+        7
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "chai stall",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "red-bicycle",
+      "name": "Red bicycle",
+      "kind": "item",
+      "area": "area1",
+      "pos": [
+        5,
+        5
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "red bicycle",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "woven-mat",
+      "name": "Woven mat",
+      "kind": "decor",
+      "area": "area2",
+      "pos": [
+        18,
+        8
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "fills an empty area",
+        "status": "adopted"
+      }
+    }
+  ],
+  "spawn": [
+    1,
+    10
+  ],
+  "goal": {
+    "keepsake": "cricket-ball",
+    "host": "uncle"
+  },
+  "hint_line": "I miss my cricket ball. Could you look in the Childhood home?",
+  "win_line": "You found it! Thank you for bringing it back.",
+  "dropped": [
+    {
+      "name": "Stacked crates",
+      "stem": "Stacked crates",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    }
+  ],
+  "generator": "rule",
+  "inputs": [
+    {
+      "kind": "text",
+      "path": null,
+      "describer": "typed",
+      "text": "The lane outside my childhood home: a neem tree, uncle's chai stall, my red bicycle, and the cricket ball we always lost."
+    }
+  ],
+  "guardrail": {
+    "verdict": "ok",
+    "human_approved": false
+  },
+  "fidelity": {
+    "concrete_nouns": [
+      "lane",
+      "home",
+      "uncle",
+      "tree",
+      "stall",
+      "bicycle",
+      "ball"
+    ],
+    "present": [
+      "lane",
+      "home",
+      "uncle",
+      "tree",
+      "stall",
+      "bicycle",
+      "ball"
+    ],
+    "dropped": [],
+    "silently_missing": [],
+    "abstract_skipped": [],
+    "unclassified_words": [
+      "lost"
+    ],
+    "ok": true
+  },
+  "verification": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "errors": [
+          "overlap",
+          "door_blocked",
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "neem-tree overlaps chai-stall",
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "77 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 2,
+        "errors": [
+          "door_blocked",
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "77 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 3,
+        "errors": [
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "keepsake cannot be reached from spawn",
+          "1 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 4,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "solution_keys": [
+      "w",
+      "w",
+      "w",
+      "w",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "w",
+      "w",
+      "w",
+      "w",
+      "w",
+      "s",
+      "s",
+      "s",
+      "s",
+      "s",
+      "a",
+      "a",
+      "w",
+      "w",
+      "w",
+      "w",
+      "a",
+      "a",
+      "a",
+      "a"
+    ]
+  }
+}

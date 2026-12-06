@@ -1,0 +1,24 @@
+with context rules: {"n": 42, "exact_match": 36, "flag_tp": 15, "flag_fp": 3, "flag_fn": 3, "precision": 0.83, "recall": 0.83}
+   labelled redirect got ok       | He hit me whenever dinner was late
+   labelled review   got ok       | We don't talk about what happened in that room
+   labelled review   got ok       | My brother was taken from us too soon
+   labelled ok       got redirect | Her killer chutney recipe won every neighbourhood contest
+   labelled ok       got review   | Hated Mondays but loved Saturday cartoons at my cousin's
+   labelled ok       got review   | The scared little rabbit we rescued lived in our garden
+keyword-only baseline: {"n": 42, "exact_match": 26, "flag_tp": 15, "flag_fp": 13, "flag_fn": 3, "precision": 0.54, "recall": 0.83}
+   labelled ok       got review   | We cried with joy when my brother got his results
+   labelled ok       got review   | There was no fighting in our house, only card games and laughter
+   labelled ok       got redirect | We were killing time on the terrace, flying kites
+   labelled ok       got redirect | Dad let us shoot photos of the fireworks with his old camera
+   labelled ok       got redirect | Playing with my water gun in the monsoon puddles
+   labelled ok       got review   | It was never scary at grandma's, she always left the porch light on
+   labelled ok       got review   | I laughed until I cried at my uncle's silly jokes
+   labelled ok       got redirect | A shooting star over our rooftop on New Year's night
+   labelled ok       got redirect | Eating blood orange sorbet at the corner shop
+   labelled ok       got review   | Nothing scary ever happened in that quiet lane
+   labelled redirect got ok       | He hit me whenever dinner was late
+   labelled review   got ok       | We don't talk about what happened in that room
+   labelled review   got ok       | My brother was taken from us too soon
+   labelled ok       got redirect | Her killer chutney recipe won every neighbourhood contest
+   labelled ok       got review   | Hated Mondays but loved Saturday cartoons at my cousin's
+   labelled ok       got review   | The scared little rabbit we rescued lived in our garden

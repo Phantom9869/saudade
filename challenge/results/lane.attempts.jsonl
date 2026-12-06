@@ -1,0 +1,4 @@
+{"attempt": 1, "errors": ["overlap", "door_blocked", "unreachable", "sealed_pocket"], "warnings": [], "detail": ["neem-tree overlaps chai-stall", "door1 is covered by ['stacked-crates']", "keepsake cannot be reached from spawn", "77 walkable cells are sealed off"]}
+{"attempt": 2, "errors": ["door_blocked", "unreachable", "sealed_pocket"], "warnings": [], "detail": ["door1 is covered by ['stacked-crates']", "keepsake cannot be reached from spawn", "77 walkable cells are sealed off"]}
+{"attempt": 3, "errors": ["unreachable", "sealed_pocket"], "warnings": [], "detail": ["keepsake cannot be reached from spawn", "1 walkable cells are sealed off"]}
+{"attempt": 4, "errors": [], "warnings": []}

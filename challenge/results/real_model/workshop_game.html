@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aunt's kitchen, Goa</title>
+<style>
+ :root{--accent:#f0e442}
+ body{margin:0;background:#1d1812;color:#f4ecdf;font:16px/1.4 system-ui,sans-serif;text-align:center}
+ header{padding:10px 8px 2px} h1{margin:0;font-size:1.3em;font-weight:600}
+ #goal{padding:4px 8px;font-size:.95em} .step{padding:2px 10px;border-radius:12px;background:#3a3126;margin:2px 3px;display:inline-block}
+ .step.now{background:var(--accent);color:#1d1812;font-weight:700} .step.done{background:#2d5a45;text-decoration:line-through}
+ canvas{display:block;margin:6px auto;width:100%;max-width:1100px;height:auto;border-radius:10px;box-shadow:0 4px 18px #000a;touch-action:none}
+ #msg{min-height:1.5em;padding:2px 8px;font-weight:600} #keys,#legend,#isoHint{font-size:.85em;padding:2px 8px;color:#cfc4b2}
+ button{font:inherit;font-size:.85em;color:#f4ecdf;background:#3a3126;border:2px solid #6b5d4a;border-radius:8px;padding:5px 12px;margin:3px;cursor:pointer}
+ button[aria-pressed=true]{background:var(--accent);color:#1d1812;border-color:var(--accent)} button:focus-visible{outline:3px solid #56b4e9;outline-offset:2px}
+ #win{margin:4px auto;max-width:760px;padding:6px 14px;border:2px solid var(--accent);border-radius:12px;background:#2a2218}
+ #win h2{margin:0 0 2px;font-size:1.1em;color:var(--accent)} #pad{display:none;margin:4px auto;width:190px;grid-template-columns:repeat(3,1fr);gap:4px}
+ #pad button{font-size:1.4em;padding:12px 0;margin:0} @media (pointer:coarse){#pad{display:grid} #keys,#isoHint{display:none}}
+</style>
+<header><h1 id="title"></h1></header><div id="goal"></div>
+<div id="win" hidden><h2>Memory complete</h2><span id="winText"></span> <button id="again">Play again (R)</button></div>
+<canvas id="c" role="img" tabindex="0"></canvas><div id="msg" role="status" aria-live="polite"></div>
+<div id="pad"><span></span><button data-m="0,-1" aria-label="Move up">&uarr;</button><span></span><button data-m="-1,0" aria-label="Move left">&larr;</button>
+ <button data-m="0,1" aria-label="Move down">&darr;</button><button data-m="1,0" aria-label="Move right">&rarr;</button></div>
+<div id="opts"><button id="bProv" aria-pressed="false">Show origins (P)</button><button id="bHc" aria-pressed="false">High contrast (H)</button>
+ <button id="bCalm" aria-pressed="false">Calm mode: less motion (M)</button>
+ <button id="bIso" aria-pressed="false">Isometric view (V)</button></div>
+<div id="keys">Move: WASD or arrow keys &middot; P: where things came from &middot; H: high contrast &middot; M: calm mode &middot; V: isometric view &middot; R: restart</div><div id="isoHint"></div><div id="legend"></div>
+<script>
+const S = {"version": 1, "memory": "My aunt's kitchen in Goa, with my aunt, the steel tiffin. It feels calm. There is the mango tree. There is the red gas cylinder, the metal window frame, the pink plastic container, the metal pots, the wooden broom.", "setting": "personal_place", "theme": {"name": "warm", "bg": "#2b2118", "floor": ["#d9b98a", "#cfae7e"], "tint": "#ffb347", "accent": "#f0e442", "extra_areas": ["Courtyard", "Garden"], "decor": ["potted plant", "woven mat", "wall clock"]}, "title": "Aunt's kitchen, Goa", "grid": {"w": 23, "h": 12}, "areas": [{"id": "area1", "name": "Aunt's kitchen", "rect": [1, 1, 12, 10], "provenance": {"origin": "from_memory", "source": "aunt's kitchen", "status": "adopted", "input": "text", "also_in": []}}, {"id": "area2", "name": "Back yard", "rect": [14, 1, 8, 10], "provenance": {"origin": "edited_by_participant", "source": "rename Courtyard to Back yard", "status": "adopted", "change": 3, "renamed_from": "Courtyard"}}], "doors": [{"id": "door1", "pos": [13, 6], "connects": ["area1", "area2"], "provenance": {"origin": "added_by_system", "source": "connects two areas", "status": "adopted"}}], "objects": [{"id": "aunt", "name": "Aunt", "kind": "host", "area": "area1", "pos": [5, 2], "size": [1, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "aunt", "status": "adopted", "input": "text", "also_in": []}}, {"id": "steel-tiffin", "name": "Steel tiffin", "kind": "keepsake", "area": "area2", "pos": [18, 5], "size": [1, 1], "solid": false, "provenance": {"origin": "from_memory", "source": "steel tiffin", "status": "adopted", "input": "text", "also_in": []}}, {"id": "mango-tree", "name": "Mango tree", "kind": "furniture", "area": "area1", "pos": [2, 5], "size": [2, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "mango tree", "status": "adopted", "input": "text", "also_in": []}}, {"id": "red-gas-cylinder", "name": "Red gas cylinder", "kind": "item", "area": "area1", "pos": [8, 8], "size": [1, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "red gas cylinder", "status": "adopted", "input": "image", "also_in": []}}, {"id": "metal-window-frame", "name": "Metal window frame", "kind": "item", "area": "area1", "pos": [8, 2], "size": [1, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "metal window frame", "status": "adopted", "input": "image", "also_in": []}}, {"id": "pink-plastic-container", "name": "Pink plastic container", "kind": "item", "area": "area2", "pos": [18, 2], "size": [1, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "pink plastic container", "status": "adopted", "input": "image", "also_in": []}}, {"id": "metal-pots", "name": "Metal pots", "kind": "item", "area": "area2", "pos": [15, 8], "size": [1, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "metal pots", "status": "adopted", "input": "image", "also_in": []}}, {"id": "wooden-broom", "name": "Wooden broom", "kind": "item", "area": "area1", "pos": [8, 6], "size": [1, 1], "solid": true, "provenance": {"origin": "from_memory", "source": "wooden broom", "status": "adopted", "input": "image", "also_in": [], "moved_by_participant": 1}}, {"id": "swing", "name": "Swing", "kind": "furniture", "area": "area1", "pos": [2, 3], "size": [1, 1], "solid": true, "provenance": {"origin": "edited_by_participant", "source": "there was a swing by the mango tree", "status": "adopted", "change": 2}}, {"id": "bicycle", "name": "Bicycle", "kind": "item", "area": "area1", "pos": [7, 1], "size": [1, 1], "solid": true, "provenance": {"origin": "edited_by_participant", "source": "can the bicycle go near the window", "status": "adopted", "change": 5}}], "spawn": [1, 10], "goal": {"keepsake": "steel-tiffin", "host": "aunt"}, "hint_line": "I miss my steel tiffin. Could you look in the Courtyard?", "win_line": "You found it! Thank you for bringing it back.", "dropped": [], "generator": "rule", "inputs": [{"kind": "text", "path": null, "describer": "typed", "text": "My aunt's kitchen in Goa, with my aunt, the steel tiffin. It feels calm. There is the mango tree."}, {"kind": "image", "path": null, "describer": "ollama gemma3, confirmed by participant", "text": "There is the red gas cylinder, the metal window frame, the pink plastic container, the metal pots, the wooden broom"}], "guardrail": {"verdict": "ok", "human_approved": false}, "fidelity": {"concrete_nouns": ["kitchen", "aunt", "tiffin", "tree", "cylinder", "frame", "container", "pot", "broom", "goa"], "present": ["kitchen", "aunt", "tiffin", "tree", "cylinder", "frame", "container", "pot", "broom", "goa"], "dropped": [], "silently_missing": [], "abstract_skipped": [], "unclassified_words": ["calm", "feels"], "ok": true}, "verification": {"passed": true, "solution_keys": ["w", "w", "w", "d", "d", "d", "d", "d", "d", "d", "d", "w", "d", "d", "d", "d", "d", "w", "d", "d", "d", "d", "s", "a", "a", "a", "a", "a", "a", "w", "w", "w", "a", "a", "a", "a", "a", "w", "a", "a"]}, "edits": [{"n": 1, "text": "can the broom stand next to the gas cylinder", "how": "ollama gemma3", "op": {"op": "move", "target": "wooden-broom", "near": "red-gas-cylinder"}, "result": "applied", "attempts": [{"attempt": 1, "errors": [], "warnings": []}]}, {"n": 2, "text": "there was a swing by the mango tree", "how": "ollama gemma3", "op": {"op": "add", "near": "mango-tree", "name": "swing"}, "result": "applied", "attempts": [{"attempt": 1, "errors": [], "warnings": []}]}, {"n": 3, "text": "rename Courtyard to Back yard", "how": "ollama gemma3", "op": {"op": "rename", "target": "area2", "name": "Back yard"}, "result": "applied", "attempts": [{"attempt": 1, "errors": [], "warnings": []}]}, {"n": 4, "text": "remove the woven mat", "how": "rules (model answer {\"op\": \"remove\", \"target\": \"woven-mat\"} failed the checks)", "op": null, "result": "not_understood"}, {"n": 5, "text": "can the bicycle go near the window", "how": "rules (model answer {\"op\": \"move\", \"target\": \"metal-window-frame\", \"near\": \"bicycle\"} failed the checks)", "op": {"op": "add", "name": "bicycle", "near": "metal-window-frame"}, "result": "applied", "attempts": [{"attempt": 1, "errors": [], "warnings": []}]}]}, T = 32, g = document.getElementById('c').getContext('2d'), cv = g.canvas;
+const IW = 64, IH = 32, WALL = 44;                       // isometric tile = a diamond twice as wide as tall; WALL = height of a tall wall (px)
+let iso = location.hash === '#iso';                      // two views of the SAME world: flat (top-down) and isometric. V toggles. The rules never change.
+let Z = 1;                                               // zoom: the isometric picture is shrunk a little on mid-size screens so more of it fits
+const cam = {x: 0, y: 0};                                // top-left of the visible part of the world, in canvas pixels
+const TH = Object.assign({name: 'warm', bg: '#2b2118', floor: ['#d9b98a', '#cfae7e'], tint: '#ffb347', accent: '#f0e442'}, S.theme || {});   // every theme field is optional
+const HC = {bg: '#000000', floor: ['#f2ede0', '#e4ddc9']};          // high-contrast palette
+let hc = false;
+document.documentElement.style.setProperty('--accent', TH.accent);
+const byId = Object.fromEntries(S.objects.map(o => [o.id, o]));
+const kp = byId[S.goal.keepsake], host = byId[S.goal.host];
+const st = {x: S.spawn[0], y: S.spawn[1], has: false, won: false, steps: 0, prov: false, dir: [0, 1],
+            msg: 'Follow the arrow to the ' + kp.name.toLowerCase() + '.'};
+const anim = {px: st.x, py: st.y, t: 0, wonAt: 0, walk: 0};   // what is drawn: the player slides towards (st.x, st.y); t = seconds; walk = step-cycle phase
+let calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // calm mode: no bobbing, sliding or particles
+const key = (x, y) => x + ',' + y;
+const cells = o => { const r = []; for (let i = 0; i < o.size[0]; i++) for (let j = 0; j < o.size[1]; j++) r.push([o.pos[0] + i, o.pos[1] + j]); return r; };
+const floor = new Set(), solid = new Map(), floorCells = [];
+const TEXTURES = [[/kitchen|room|house|home|hall|office|study/, 'planks'], [/garden|yard|courtyard|park|field|meadow/, 'grass'],
+  [/lane|street|road|market|path|bazaar/, 'pebbles'], [/sea|ocean|reef|coral|palace|water|kingdom|lagoon/, 'ripples']];   // floor texture guessed from the area's name
+S.areas.forEach(a => {
+  const tex = a.texture || (TEXTURES.find(t => t[0].test(a.name.toLowerCase())) || [0, TH.name === 'sea' ? 'ripples' : 'planks'])[1];   // a.texture is optional
+  for (let i = 0; i < a.rect[2]; i++) for (let j = 0; j < a.rect[3]; j++) { floor.add(key(a.rect[0] + i, a.rect[1] + j)); floorCells.push({x: a.rect[0] + i, y: a.rect[1] + j, tex}); }
+});
+S.doors.forEach(d => floor.add(key(...d.pos)));
+S.objects.forEach(o => { if (o.solid) cells(o).forEach(c => solid.set(key(...c), o)); });
+
+// ---- walls and the size of the isometric picture (worked out once) ----
+const fl = (x, y) => floor.has(key(x, y));
+const isDoor = (x, y) => S.doors.some(d => d.pos[0] === x && d.pos[1] === y);
+function wallHeight(x, y) {                              // walls behind the floor are tall, walls in front are low rims, so nothing is hidden behind a wall
+  if (isDoor(x - 1, y) || isDoor(x + 1, y) || isDoor(x, y - 1) || isDoor(x, y + 1)) return 8;   // keep the doorway in plain sight
+  const back = fl(x + 1, y) || fl(x, y + 1), front = fl(x - 1, y) || fl(x, y - 1);
+  if (back && front) return 18;                          // partition between two rooms: low enough to see over
+  if (back) return WALL;
+  if (front) return 10;
+  return (fl(x + 1, y + 1) || fl(x - 1, y + 1) || fl(x + 1, y - 1)) ? WALL : 10;   // outer corner
+}
+const walls = [];                                        // every non-floor cell that touches floor, with its height
+for (let y = -1; y <= S.grid.h; y++) for (let x = -1; x <= S.grid.w; x++)
+  if (!fl(x, y) && [-1, 0, 1].some(i => [-1, 0, 1].some(j => (i || j) && fl(x + i, y + j)))) walls.push({x, y, h: wallHeight(x, y)});
+const B = {x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9};        // bounds of the isometric picture before it is shifted to start at 0,0
+walls.concat(floorCells).forEach(c => {
+  B.x0 = Math.min(B.x0, (c.x - c.y - 1) * IW / 2); B.x1 = Math.max(B.x1, (c.x - c.y + 1) * IW / 2);
+  B.y0 = Math.min(B.y0, (c.x + c.y) * IH / 2 - WALL - 40); B.y1 = Math.max(B.y1, (c.x + c.y + 2) * IH / 2 + 40);   // room for chips above and labels below
+});
+B.x0 -= 20; B.x1 += 20;
+// grid point (x, y) -> canvas pixel. +x runs down-right, +y runs down-left, so "up" on screen is -x-y.
+const toIso = (x, y) => [(x - y) * IW / 2 - B.x0, (x + y) * IH / 2 - B.y0];
+// run fn with the context set so that ONE CELL is the unit square (0,0)-(1,1): a normal square when flat, a diamond when isometric.
+function withCell(x, y, fn) {
+  g.save();
+  if (iso) g.transform(IW / 2, IH / 2, -IW / 2, IH / 2, ...toIso(x, y));   // u axis -> (32,16), v axis -> (-32,16)
+  else g.transform(T, 0, 0, T, x * T, y * T);
+  fn(); g.restore();
+}
+const worldSize = () => iso ? [B.x1 - B.x0, B.y1 - B.y0] : [S.grid.w * T, S.grid.h * T];
+const playerXY = () => iso ? toIso(anim.px + .5, anim.py + .5) : [(anim.px + .5) * T, (anim.py + .5) * T];
+function fitView() {                                     // small screens: show a window of the world that follows the player, not a tiny whole map
+  if (iso) {
+    const [W, H] = worldSize(), avail = Math.max(360, Math.min(1100, document.body.clientWidth));
+    const phone = avail < 700;                           // phones: full-size tiles, a squarer window, and the camera does the rest
+    Z = phone ? 1 : Math.max(.72, Math.min(1, avail / W));
+    cv.width = Math.round(Math.min(W * Z, avail)); cv.height = Math.round(Math.min(H * Z, cv.width * (phone ? 1 : .6)));
+  } else {
+    Z = 1;
+    const cols = Math.min(S.grid.w, Math.max(11, Math.floor(document.body.clientWidth / 30)));
+    cv.width = cols * T; cv.height = Math.min(S.grid.h, Math.round(cols * .75)) * T;
+  }
+}
+fitView();
+
+// ---- game rules (same walkable rule as the Python verifier: floor minus solid cells) ----
+function move(dx, dy) {
+  if (st.won) return;
+  st.dir = [dx, dy];                               // face the way we tried to go, even when something is in the way
+  const nx = st.x + dx, ny = st.y + dy, k = key(nx, ny);
+  if (!floor.has(k)) return;                       // wall
+  const o = solid.get(k);
+  if (o) {                                         // solid object: only the host can be talked to
+    if (o.id === host.id) { if (st.has && !st.won) anim.wonAt = anim.t; st.won = st.has; st.msg = host.name + ': ' + (st.has ? S.win_line : S.hint_line); }
+    else st.msg = 'Blocked by ' + o.name;
+    hud(); return;
+  }
+  st.x = nx; st.y = ny; st.steps++;
+  if (!st.has && kp.pos[0] === nx && kp.pos[1] === ny) { st.has = true; st.msg = 'You picked up the ' + kp.name.toLowerCase() + '. Take it to ' + host.name + '.'; }
+  hud();
+}
+
+// ---- pixel-art sprites drawn by code ----
+// A sprite is a list of shapes on a 16x16 grid, scaled to the object's footprint.
+// ['#colour', x, y, w, h] = rectangle, ['o', '#colour', cx, cy, r] = circle, ['p', '#colour', x1, y1, x2, y2, ...] = polygon.
+const WOOD = '#9c6b3c', WOOD_D = '#69421f', WOOD_L = '#c28c52', LEAF = '#3f8f4f', LEAF_D = '#2b6b3a', LEAF_L = '#6fbf73';
+const SPRITES = {
+  table: [[WOOD_D, 1, 11, 2, 4], [WOOD_D, 13, 11, 2, 4], [WOOD, 0, 8, 16, 3], [WOOD_L, 0, 5, 16, 4], ['#ffffff55', 1, 6, 14, 1]],
+  bench: [[WOOD_D, 1, 10, 2, 5], [WOOD_D, 13, 10, 2, 5], [WOOD, 0, 3, 16, 2], [WOOD_L, 0, 7, 16, 3]],
+  tree: [[WOOD_D, 7, 9, 3, 6], ['o', LEAF_D, 8, 6, 6], ['o', LEAF, 7, 5, 5], ['o', LEAF_L, 5, 3, 2]],
+  stall: [[WOOD, 1, 8, 14, 7], [WOOD_L, 1, 8, 14, 2], [WOOD_D, 1, 2, 1, 7], [WOOD_D, 14, 2, 1, 7], ['#d55e00', 0, 1, 16, 4],
+          ['#fff4dc', 2, 1, 2, 4], ['#fff4dc', 6, 1, 2, 4], ['#fff4dc', 10, 1, 2, 4], ['#fff4dc', 14, 1, 2, 4]],
+  castle: [['#b9a7d6', 2, 6, 12, 9], ['#9d89c4', 2, 3, 3, 4], ['#9d89c4', 11, 3, 3, 4], ['#9d89c4', 6, 1, 4, 6], ['#4a3a6a', 7, 10, 2, 5]],
+  radio: [['#5b3a22', 2, 4, 12, 9], ['#e8d9b8', 4, 6, 5, 5], ['#3a2615', 5, 7, 3, 1], ['#3a2615', 5, 9, 3, 1], ['o', '#f0e442', 11, 7, 1], ['o', '#e8d9b8', 11, 10, 1], [WOOD_D, 11, 1, 1, 3]],
+  bicycle: [['o', '#222', 4, 11, 3], ['o', '#d8d0c0', 4, 11, 1], ['o', '#222', 12, 11, 3], ['o', '#d8d0c0', 12, 11, 1], ['#d55e00', 4, 10, 1, 1],
+            ['p', '#d55e00', 4, 11, 8, 6, 12, 11, 11, 11, 8, 8, 5, 11], ['#333', 7, 4, 3, 1], ['#333', 11, 5, 1, 3]],
+  kite: [['p', '#d55e00', 8, 1, 14, 7, 8, 12, 2, 7], ['p', '#f0e442', 8, 1, 8, 12, 2, 7], ['#fff', 8, 1, 1, 11], ['#cc79a7', 7, 13, 3, 1], ['#cc79a7', 9, 14, 3, 1]],
+  jar: [['#e69f00', 4, 7, 8, 7], ['#ffd166', 5, 8, 6, 4], ['#fff4dc', 5, 9, 6, 2], ['#8a5a33', 4, 5, 8, 2], ['#ffffff66', 5, 7, 1, 6]],
+  pearl: [['o', '#fdf6e3', 8, 8, 5], ['o', '#e6dcc8', 9, 9, 4], ['o', '#ffffff', 6, 6, 1]],
+  ball: [['o', '#c0392b', 8, 8, 5], ['#f5e6d3', 3, 8, 10, 1], ['#f5e6d3', 8, 3, 1, 10]],
+  lamp: [['#6b4a2b', 6, 13, 4, 2], ['#6b4a2b', 7, 6, 2, 7], ['p', '#f0e442', 3, 6, 13, 6, 11, 1, 5, 1]],
+  plant: [['#a0522d', 4, 10, 8, 5], ['#7b3f1d', 4, 10, 8, 1], ['o', LEAF, 5, 7, 3], ['o', LEAF_L, 9, 6, 3], ['o', LEAF_D, 8, 4, 3]],
+  seaweed: [[LEAF_D, 4, 3, 2, 12], [LEAF, 7, 1, 2, 14], [LEAF_L, 10, 4, 2, 11], [LEAF, 5, 2, 1, 3], [LEAF_L, 8, 6, 1, 4]],
+  bubble: [['o', '#bfe8ff99', 6, 10, 4], ['o', '#e8f8ff99', 11, 6, 3], ['o', '#ffffffcc', 5, 9, 1], ['o', '#ffffffcc', 10, 5, 0.8], ['o', '#bfe8ff99', 9, 13, 2]],
+  mat: [['#cc79a7', 1, 3, 14, 10], ['#f4e1c6', 2, 4, 12, 8], ['#cc79a7', 4, 6, 8, 4], ['#f4e1c6', 6, 7, 4, 2]],
+  whale: [['o', '#4a90c2', 8, 9, 6], ['#4a90c2', 2, 8, 12, 4], ['p', '#4a90c2', 13, 8, 16, 4, 15, 12], ['#c9e4f5', 4, 11, 8, 2], ['o', '#fff', 5, 8, 1], ['o', '#111', 5, 8, 0.6]],
+  person: [['o', '#f4e1c6', 8, 4, 3], ['#3d2b1f', 5, 1, 6, 3], [ '#e69f00', 4, 7, 8, 8], ['#fff4dc', 7, 7, 2, 3]],
+  box: [[WOOD_D, 1, 3, 14, 12], [WOOD, 2, 4, 12, 10], [WOOD_L, 2, 4, 12, 2]],
+  gem: [['p', '#f0e442', 8, 1, 14, 8, 8, 15, 2, 8], ['p', '#fff7a8', 8, 1, 8, 15, 2, 8]],
+};
+// which sprite goes with which word in an object's name (first match wins); otherwise by kind
+const LOOKS = [[/whale|dolphin/, 'whale'], [/table|desk|counter/, 'table'], [/bench|chair|sofa/, 'bench'], [/tree/, 'tree'],
+  [/stall|shop|cart/, 'stall'], [/palace|castle/, 'castle'], [/radio|gramophone|tape/, 'radio'], [/bicycle|bike/, 'bicycle'],
+  [/kite/, 'kite'], [/jam|jar|pickle|candy|candies/, 'jar'], [/pearl/, 'pearl'], [/ball|marble/, 'ball'], [/lamp|lantern|clock/, 'lamp'],
+  [/bubble/, 'bubble'], [/seaweed|kelp|coral|fan/, 'seaweed'], [/mat|rug/, 'mat'], [/plant|flower/, 'plant']];
+const KIND_LOOK = {host: 'person', keepsake: 'gem', furniture: 'box', item: 'box', decor: 'plant'};
+const spriteName = o => (LOOKS.find(l => l[0].test(o.name.toLowerCase())) || [0, KIND_LOOK[o.kind] || 'box'])[1];
+const spriteOf = o => SPRITES[spriteName(o)];
+
+function drawSprite(shapes, x, y, w, h) {
+  g.save(); g.translate(x, y); g.scale(w / 16, h / 16);
+  for (const s of shapes) {
+    if (s[0] === 'o') { g.fillStyle = s[1]; g.beginPath(); g.arc(s[2], s[3], s[4], 0, 7); g.fill(); }
+    else if (s[0] === 'p') { g.fillStyle = s[1]; g.beginPath(); g.moveTo(s[2], s[3]); for (let i = 4; i < s.length; i += 2) g.lineTo(s[i], s[i + 1]); g.fill(); }
+    else { g.fillStyle = s[0]; g.fillRect(s[1], s[2], s[3], s[4]); }
+  }
+  g.restore();
+}
+
+// The player is drawn from small shapes too, so it can face four ways and swing its legs.
+// front = we can see the face (otherwise the back of the head), side = -1/0/1 looks left/ahead/right, ph = walk phase (0 = standing still)
+function personShapes(front, side, ph) {
+  const step = Math.round(Math.sin(ph)), up = (n) => step * n > 0 ? 2 : 0;   // which foot is lifted: step = +1 lifts the left one, -1 the right one
+  const hair = '#3d2b1f', skin = '#f4e1c6', shirt = '#0072b2', pants = '#2b3a55';
+  const s = [[pants, 5, 12, 2, 3 - up(1)], [pants, 9, 12, 2, 3 - up(-1)], ['#111', 5, 15 - up(1), 2, 1], ['#111', 9, 15 - up(-1), 2, 1],   // legs and shoes
+    [shirt, 4, 8, 8, 4], ['#56b4e9', 4, 8, 8, 1], ['#f0e442', 5, 11, 6, 1],                                                           // shirt, collar, yellow belt
+    [shirt, 3, 8 + up(1) / 2, 1, 3], [shirt, 12, 8 + up(-1) / 2, 1, 3], ['o', skin, 8, 5, 3.6]];                                               // arms swing opposite to the legs
+  if (front) s.push([hair, 4, 1, 8, 2], [hair, 4, 3, 1, 2], [hair, 11, 3, 1, 2], ['#111', 6 + side * .8, 5, 1, 1], ['#111', 9 + side * .8, 5, 1, 1]);
+  else s.push(['o', hair, 8, 5, 3.8]);
+  if (front && side) s.push([hair, side > 0 ? 4 : 10, 3, 2, 3]);                    // looking sideways: a little more hair on the far side
+  return s;
+}
+// Which way is the player looking ON SCREEN? Flat: straight from the key. Isometric: the grid axes are rotated 45 degrees.
+function look() {
+  const [dx, dy] = st.dir;
+  if (!iso) return dy ? [dy > 0, 0] : [true, dx];
+  return [dx + dy > 0, (dx - dy) > 0 ? 1 : -1];          // screen x = dx - dy, screen y = dx + dy
+}
+
+// ---- drawing ----
+let scale = 1;                                          // canvas pixels -> screen pixels, so text stays readable when the page is small
+const fs = px => Math.round(Math.min(26, px / scale));
+const taken = [];                                       // rectangles already used by labels and chips this frame, so labels do not pile up
+function label(text, x, y, size, color) {               // outlined text (or a black plate in high contrast): readable on any floor colour
+  g.font = 'bold ' + fs(size) + 'px system-ui,sans-serif'; g.lineJoin = 'round'; g.lineWidth = fs(size) / 3;
+  if (hc) { const w = g.measureText(text).width + 8, al = g.textAlign; g.fillStyle = '#000'; g.fillRect(al === 'center' ? x - w / 2 : x - 4, y - fs(size), w, fs(size) + 6); }
+  g.strokeStyle = hc ? '#000' : '#1d1812'; g.strokeText(text, x, y); g.fillStyle = color || '#fff'; g.fillText(text, x, y);
+}
+const rnd = (x, y, i) => ((x * 73856093 ^ y * 19349663 ^ i * 83492791) >>> 0) % 1000 / 1000;   // the same pseudo-random number for the same cell, every frame
+const TEX = {                                            // floor textures, drawn inside one cell (the unit square), so they work flat and isometric
+  planks(x, y) { g.fillStyle = '#0000001a'; g.fillRect(0, .32, 1, .04); g.fillRect(0, .66, 1, .04); g.fillRect(rnd(x, y, 1), 0, .04, .32); g.fillRect(rnd(x, y, 2), .36, .04, .3); g.fillRect(rnd(x, y, 3), .7, .04, .3); },
+  grass(x, y) { g.fillStyle = '#3f8f4f38'; g.fillRect(0, 0, 1, 1); g.fillStyle = '#2b6b3a66'; for (let i = 0; i < 3; i++) g.fillRect(rnd(x, y, i), rnd(x, y, i + 5) * .8, .05, .14); },
+  pebbles(x, y) { for (let i = 0; i < 3; i++) { g.fillStyle = i % 2 ? '#ffffff30' : '#00000028'; g.beginPath(); g.arc(rnd(x, y, i) * .8 + .1, rnd(x, y, i + 7) * .8 + .1, .07, 0, 7); g.fill(); } },
+  ripples(x, y) { g.fillStyle = '#ffffff22'; g.fillRect(rnd(x, y, 1) * .4, .3, .35, .04); g.fillRect(.4 + rnd(x, y, 2) * .3, .72, .3, .04); },
+  none() {}
+};
+function drawGround() {
+  const pal = hc ? HC : TH, [ww, wh] = worldSize();
+  g.fillStyle = pal.bg; g.fillRect(0, 0, ww, wh);
+  for (const c of floorCells) withCell(c.x, c.y, () => {
+    g.fillStyle = pal.floor[(c.x + c.y) % 2]; g.fillRect(-.01, -.01, 1.02, 1.02);   // a hair of overlap hides seams between tiles
+    if (!hc) (TEX[c.tex] || TEX.none)(c.x, c.y);                                      // high contrast: plain tiles
+    else if (iso) { g.strokeStyle = '#000'; g.lineWidth = .04; g.strokeRect(0, 0, 1, 1); }   // ... but with outlines so the diamonds can be told apart
+    if (!iso && !hc && (c.x * 7 + c.y * 13) % 9 === 0) { g.fillStyle = '#00000012'; g.fillRect(.28, .44, .12, .09); }   // the odd speck on flat floors
+  });
+  S.doors.forEach(d => withCell(d.pos[0], d.pos[1], () => {                           // doors: wooden planks (with a bright edge when isometric)
+    g.fillStyle = WOOD; g.fillRect(-.01, -.01, 1.02, 1.02); g.fillStyle = WOOD_L;
+    for (let i = 0; i < 4; i++) g.fillRect(.06, .125 + i * .22, .88, .06);
+    if (iso) { g.strokeStyle = WOOD_D; g.lineWidth = .06; g.strokeRect(0, 0, 1, 1); }
+  }));
+  if (iso) S.objects.forEach(o => { if (spriteName(o) === 'mat') withCell(o.pos[0], o.pos[1], () => drawSprite(spriteOf(o), 0, 0, o.size[0], o.size[1])); });   // rugs lie flat on the floor
+  else walls.forEach(w => withCell(w.x, w.y, () => {                                  // flat walls: lighter top edge, darker body
+    g.fillStyle = '#ffffff1c'; g.fillRect(0, 0, 1, 1); g.fillStyle = '#0000002a'; g.fillRect(0, 1 - 6 / T, 1, 6 / T);
+  }));
+}
+const shade = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');   // darken a #rrggbb colour
+function drawWallCube(w) {                               // a wall block: top face plus its two visible side faces, lit from the top-left
+  const [x, y] = toIso(w.x, w.y), h = w.h, base = hc ? '#444444' : TH.floor[0];
+  const L = [x - IW / 2, y + IH / 2], R = [x + IW / 2, y + IH / 2], D = [x, y + IH], U = [x, y];
+  const face = (c, pts) => { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1] - p[2]) : g.moveTo(p[0], p[1] - p[2])); g.closePath(); g.fill(); g.strokeStyle = hc ? '#fff' : '#00000033'; g.lineWidth = 1; g.stroke(); };
+  face(hc ? '#101010' : shade(base, .5), [[...L, 0], [...D, 0], [...D, h], [...L, h]]);       // left face
+  face(hc ? '#000000' : shade(base, .36), [[...D, 0], [...R, 0], [...R, h], [...D, h]]);      // right face
+  face(hc ? '#2a2a2a' : shade(base, .72), [[...U, h], [...R, h], [...D, h], [...L, h]]);      // top face
+}
+
+// where an object's picture goes. Flat: its footprint. Isometric: an upright card standing on its footprint, scaled by a height factor per sprite.
+const TALL = {tree: 1.7, castle: 1.5, stall: 1.3, lamp: 1.2, person: 1, seaweed: 1.2, whale: 1, radio: .9, table: .85, bench: .8, plant: .8, kite: .8, bubble: .7, gem: .6, jar: .6, pearl: .55, ball: .5};
+function box(o) {
+  const [px, py] = o.pos, [sw, sh] = o.size;
+  if (!iso) { const b = {x: px * T, y: py * T, w: sw * T, h: sh * T}; return Object.assign(b, {gx: b.x + b.w / 2, gy: b.y + b.h - 3, rx: b.w / 2.4, ry: 5}); }
+  const [gx, gy] = toIso(px + sw / 2, py + sh / 2), span = (sw + sh) * IW / 2;       // span = width of the footprint diamond
+  const bw = span * .8, bh = 50 * (TALL[spriteName(o)] || 1) * (1 + .12 * (Math.max(sw, sh) - 1));
+  return {x: gx - bw / 2, y: gy + 6 - bh, w: bw, h: bh, gx, gy: gy + 2, rx: span * .4, ry: span * .2};
+}
+const PROV = {from_memory: {l: 'M', c: '#0072b2', dash: []}, added_by_system: {l: '+', c: '#d55e00', dash: [6, 4]},
+  edited_by_participant: {l: 'Y', c: '#007a5a', dash: [2, 3]}};   // Okabe-Ito based; Y = you changed it in the workshop
+function drawObject(o) {
+  const b = box(o);
+  if (o.kind !== 'decor' || o.solid) { g.fillStyle = '#00000030'; g.beginPath(); g.ellipse(b.gx, b.gy, b.rx, b.ry, 0, 0, 7); g.fill(); }   // soft shadow
+  drawSprite(spriteOf(o), b.x, b.y, b.w, b.h);
+  if (st.prov) {                                        // provenance: colour AND shape/text, so it works without colour vision
+    const pk = PROV[o.provenance.origin] || PROV.added_by_system, c = pk.c;   // M solid, + dashed, Y dotted
+    g.strokeStyle = c; g.setLineDash(pk.dash);
+    if (iso) withCell(o.pos[0], o.pos[1], () => { g.lineWidth = .08; g.setLineDash(pk.dash.map(v => v / 24)); g.strokeRect(.04, .04, o.size[0] - .08, o.size[1] - .08); });   // outline the footprint on the floor
+    else { g.lineWidth = 3; g.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2); }
+    g.setLineDash([]);
+    g.fillStyle = c; g.fillRect(b.x, b.y, 14, 14); g.fillStyle = '#fff'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText(pk.l, b.x + 7, b.y + 11);
+  }
+}
+function playerBox() {
+  const moving = anim.walk > 0, bob = calm ? 0 : moving ? -Math.abs(Math.sin(anim.walk)) * 1.6 : Math.sin(anim.t * 5) * 1.2;   // idle bob, or a hop on each step
+  if (!iso) return {x: anim.px * T, y: anim.py * T + bob, w: T, h: T, gx: (anim.px + .5) * T, gy: anim.py * T + 28, rx: 9, ry: 4};
+  const [gx, gy] = toIso(anim.px + .5, anim.py + .5);
+  return {x: gx - 22, y: gy + 8 - 50 + bob, w: 44, h: 50, gx, gy: gy + 3, rx: 14, ry: 7};
+}
+function drawPlayer(alpha) {
+  const b = playerBox(), [front, side] = look();
+  g.globalAlpha = alpha || 1;
+  g.fillStyle = '#00000040'; g.beginPath(); g.ellipse(b.gx, b.gy, b.rx, b.ry, 0, 0, 7); g.fill();
+  drawSprite(personShapes(front, side, anim.walk), b.x, b.y, b.w, b.h);
+  if (st.has) drawSprite(spriteOf(kp), b.x + b.w / 2 - 9, b.y - 17 + (calm ? 0 : Math.sin(anim.t * 4) * 1.5), 18, 18);   // the keepsake we are carrying floats over our head
+  g.globalAlpha = 1;
+}
+function star(cx, cy, r, color) {                         // 4-point sparkle
+  g.fillStyle = color; g.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .35 : r; g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+  g.fill();
+}
+function drawMarkers() {                                  // guide the eye to what matters now: the memory node, then the host
+  const target = st.has ? host : kp, b = box(target), x = b.x + b.w / 2, y = b.y, cy = b.y + b.h / 2, big = Math.max(b.w, b.h, T);
+  const pulse = calm ? .5 : (Math.sin(anim.t * 3) + 1) / 2, bounce = calm ? 0 : Math.sin(anim.t * 4) * 3;
+  if (iso) { g.strokeStyle = TH.accent; g.lineWidth = 2.5; g.globalAlpha = .55 + pulse * .45; g.beginPath(); g.ellipse(b.gx, b.gy, b.rx * 1.35, b.ry * 1.35, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // a ring on the floor under the target
+  if (!st.has) {                                          // glow + orbiting sparkles around the keepsake
+    const R = big * (.8 + pulse * .3), gr = g.createRadialGradient(x, cy, 2, x, cy, R);
+    gr.addColorStop(0, '#fff6a8cc'); gr.addColorStop(1, '#fff6a800'); g.fillStyle = gr; g.fillRect(x - R, cy - R, R * 2, R * 2);
+    for (let i = 0; i < 3; i++) { const a = (calm ? i * 2 : anim.t * 1.5 + i * 2.1); star(x + Math.cos(a) * big * .47, cy + Math.sin(a) * big * .37, 3.5 + pulse * 1.5, '#fff7c2'); }
+  }
+  if (hc) { g.strokeStyle = '#000'; g.lineWidth = 4; g.beginPath(); g.arc(x, cy, big * .55, 0, 7); g.stroke(); }   // high contrast: a plain ring too
+  taken.push({x0: x - 40, x1: x + 40, y0: y - 16, y1: y + 2});                       // labels keep clear of the arrow
+  g.fillStyle = TH.accent; g.strokeStyle = '#1d1812'; g.lineWidth = 2; g.beginPath();   // bouncing arrow above the target
+  g.moveTo(x - 7, y - 12 + bounce); g.lineTo(x + 7, y - 12 + bounce); g.lineTo(x, y - 2 + bounce); g.closePath(); g.stroke(); g.fill();
+}
+function drawChips() {                                    // area names on dark chips: in the wall row (flat) or on the back wall (isometric)
+  g.font = 'bold ' + fs(13) + 'px system-ui,sans-serif'; g.textAlign = 'left';
+  S.areas.forEach(a => {
+    const w = g.measureText(a.name).width + 14, ch = fs(13) + 8;
+    const [ax, ay] = iso ? (([x, y]) => [x - w / 2, y - WALL - ch - 6])(toIso(a.rect[0] + Math.min(a.rect[2] / 2, 2.5), a.rect[1])) : [a.rect[0] * T + 2, a.rect[1] * T - fs(13) - 10];
+    g.fillStyle = '#000000a0'; g.beginPath(); g.roundRect ? g.roundRect(ax, ay, w, ch, 8) : g.rect(ax, ay, w, ch); g.fill();   // roundRect is missing in old browsers
+    g.fillStyle = '#fff'; g.fillText(a.name, ax + 7, ay + fs(13) + 1); taken.push({x0: ax, x1: ax + w, y0: ay, y1: ay + ch});
+  });
+}
+// Names under the objects. Important ones (the goal) always show; the others try five places around their sprite and
+// are skipped when there is no free spot, so labels never sit on top of each other. Nearby objects are placed first.
+function drawLabels() {
+  g.textAlign = 'center'; g.font = 'bold ' + fs(12) + 'px system-ui,sans-serif';
+  const h = fs(12) + 4, important = o => o === kp || o === host, pb = playerBox();
+  taken.push({x0: pb.x, x1: pb.x + pb.w, y0: pb.y, y1: pb.y + pb.h});     // labels try not to cover the player
+  const items = S.objects.filter(o => !(o.id === kp.id && st.has)).map((o, i) => ({o, b: box(o), i, near: Math.hypot(o.pos[0] - st.x, o.pos[1] - st.y) <= 3}))
+    .sort((a, b) => (important(a.o) ? 0 : a.near ? 1 : 2) - (important(b.o) ? 0 : b.near ? 1 : 2) || a.i - b.i);
+  for (const it of items) {
+    const w = g.measureText(it.o.name).width + 6, b = it.b, cx = b.x + b.w / 2, below = b.y + b.h + h - 2;
+    const tries = [[cx, below], [cx, b.y - 4], [cx, below + h], [b.x + b.w + w / 2 + 2, b.y + b.h * .65], [b.x - w / 2 - 2, b.y + b.h * .65], [cx, below + 2 * h], [cx, b.y - 4 - h]];
+    const fits = ([x, y]) => !taken.some(r => x - w / 2 < r.x1 && x + w / 2 > r.x0 && y - h < r.y1 && y > r.y0);
+    if (b.x + b.w < cam.x || b.x > cam.x + cv.width / Z || b.y + b.h < cam.y || b.y > cam.y + cv.height / Z) continue;   // off screen: no label
+    const spot = tries.find(fits) || (near_or_goal(it) ? tries[0] : null);
+    if (!spot) continue;
+    const x = Math.max(cam.x + w / 2 + 2, Math.min(cam.x + cv.width / Z - w / 2 - 2, spot[0]));   // keep the label inside the visible part of the world
+    taken.push({x0: x - w / 2, x1: x + w / 2, y0: spot[1] - h, y1: spot[1]}); label(it.o.name, x, spot[1], 12);
+  }
+  function near_or_goal(it) { return important(it.o) || it.near; }
+}
+function drawAmbient() {                                  // gentle light: theme tint, drifting motes or bubbles, soft vignette
+  if (hc) return;                                         // high contrast: no tint, motes or vignette
+  const sea = TH.name === 'sea';
+  g.globalAlpha = .11; g.fillStyle = TH.tint; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1;
+  for (let i = 0; i < 16; i++) {
+    const sp = (i % 5 + 3) * 6, x = (i * 97 + (calm ? 0 : anim.t * sp * (sea ? .3 : 1))) % cv.width;
+    const y = sea ? cv.height - ((i * 61 + (calm ? 0 : anim.t * sp)) % cv.height) : (i * 53 + (calm ? 0 : anim.t * 4 * (i % 3 + 1))) % cv.height;
+    g.fillStyle = sea ? '#e8f8ff40' : '#fff2c733'; g.beginPath(); g.arc(x, y, sea ? 2 + i % 3 : 1.5 + i % 2, 0, 7); g.fill();
+  }
+  const v = g.createRadialGradient(cv.width / 2, cv.height / 2, cv.height * .4, cv.width / 2, cv.height / 2, cv.width * .6);
+  v.addColorStop(0, '#0000'); v.addColorStop(1, '#00000055'); g.fillStyle = v; g.fillRect(0, 0, cv.width, cv.height);
+}
+function drawWin() {                                      // confetti falls over the map; the message itself is the #win panel under it
+  if (calm) return;
+  const t = Math.min(anim.t - anim.wonAt, 6);
+  for (let i = 0; i < 70; i++) {
+    g.fillStyle = ['#e69f00', '#56b4e9', '#f0e442', '#cc79a7', '#009e73'][i % 5];
+    g.fillRect((i * 131) % cv.width + Math.sin(t * 2 + i) * 18, (((i * 71) % 200 - 200 + t * (60 + i % 40)) % (cv.height + 40)), 7, 4);
+  }
+}
+const DIRS = {'0,-1': ['up', 'up-right', '\u2191', '\u2197'], '-1,0': ['left', 'up-left', '\u2190', '\u2196'], '0,1': ['down', 'down-left', '\u2193', '\u2199'], '1,0': ['right', 'down-right', '\u2192', '\u2198']};
+function hud() {                                          // DOM text only changes when the game state changes (screen readers read #msg)
+  document.getElementById('title').textContent = S.title;
+  const where = S.areas.find(a => a.id === kp.area);
+  const steps = [['Find the ' + kp.name + (where ? ' in ' + where.name : ''), st.has], ['Bring it to ' + host.name, st.won]];
+  document.getElementById('goal').replaceChildren(...steps.map((s, i) => {
+    const e = document.createElement('span'); e.className = 'step' + (s[1] ? ' done' : (i === 0 || steps[0][1]) ? ' now' : ''); e.textContent = (i + 1) + '. ' + s[0]; return e; }));
+  document.getElementById('msg').textContent = st.msg;
+  const mem = S.objects.filter(o => o.provenance.origin === 'from_memory').length;
+  const yours = S.objects.filter(o => o.provenance.origin === 'edited_by_participant').length;
+  document.getElementById('win').hidden = !st.won;
+  document.getElementById('winText').textContent = 'You brought the ' + kp.name.toLowerCase() + ' back to ' + host.name + '. This world has ' + mem +
+    ' things from your memory, ' + yours + ' you added or changed, and ' + (S.objects.length - mem - yours) + ' added by the system.';
+  cv.setAttribute('aria-label', 'Map of ' + S.title + ' with ' + S.areas.map(a => a.name).join(', ') + '. Things here: ' + S.objects.map(o => o.name).join(', ') + '. ' +
+    (st.has ? 'You are carrying the ' + kp.name + '.' : 'The ' + kp.name + ' is in ' + (where ? where.name : 'the map') + '.'));
+  for (const [id, on] of [['bProv', st.prov], ['bHc', hc], ['bCalm', calm], ['bIso', iso]]) document.getElementById(id).setAttribute('aria-pressed', on);
+  document.querySelectorAll('#pad button').forEach(b => { const d = DIRS[b.dataset.m]; b.textContent = d[iso ? 3 : 2]; b.setAttribute('aria-label', 'Move ' + d[iso ? 1 : 0]); });
+  document.getElementById('isoHint').textContent = iso ? 'Isometric view: each arrow moves along the tile edge it points to (up = up-right, right = down-right, down = down-left, left = up-left).' : '';
+  const lg = document.getElementById('legend');
+  lg.replaceChildren(); if (st.prov) lg.append('M = from your memory (solid outline) \u00b7 + = added by the system (dashed outline) \u00b7 Y = you added or changed it (dotted outline). ' +
+    S.objects.map(o => o.name + ': ' + (PROV[o.provenance.origin] || PROV.added_by_system).l + (o.provenance.input ? ' (' + o.provenance.input + ')' : '')).join(' | '));
+}
+function drawFlat() {
+  drawGround();
+  S.objects.forEach(o => { if (!(o.id === kp.id && st.has)) drawObject(o); });
+  if (!st.won) drawMarkers();
+  drawPlayer();
+}
+// Isometric: floor first, then everything that STANDS on it (wall blocks, objects, the player) sorted back to front.
+// Each thing sorts by the x+y of its centre (bigger = nearer the viewer); ties go to the one further up the screen.
+function drawIso() {
+  drawGround();
+  const list = walls.map(w => ({d: w.x + w.y + 1, y: w.y + .5, draw: () => drawWallCube(w)}));
+  S.objects.forEach(o => {
+    if (spriteName(o) === 'mat' || (o.id === kp.id && st.has)) return;
+    const cx = o.pos[0] + o.size[0] / 2, cy = o.pos[1] + o.size[1] / 2;
+    list.push({d: cx + cy, y: cy, draw: () => drawObject(o), r: box(o)});
+  });
+  const me = {d: anim.px + anim.py + 1, y: anim.py + .5, draw: () => drawPlayer(), me: true}, pb = playerBox();
+  list.push(me); list.sort((a, b) => a.d - b.d || a.y - b.y);
+  list.forEach(e => e.draw());
+  const hidden = list.slice(list.indexOf(me) + 1).some(e => e.r && e.r.x < pb.x + pb.w && e.r.x + e.r.w > pb.x && e.r.y < pb.y + pb.h && e.r.y + e.r.h > pb.y + 8);
+  if (hidden) drawPlayer(.4);                             // we are behind something: show a faint copy on top so we never lose ourselves
+  if (!st.won) drawMarkers();
+}
+function draw() {
+  scale = (cv.clientWidth / cv.width || 1) * Z;   // text is drawn at world size, so Z is part of the scale
+  const [ww, wh] = worldSize(), [px, py] = playerXY();
+  cam.x = Math.max(0, Math.min(ww - cv.width / Z, px - cv.width / Z / 2));
+  cam.y = Math.max(0, Math.min(wh - cv.height / Z, py - cv.height / Z / 2));
+  g.clearRect(0, 0, cv.width, cv.height);
+  g.save(); g.scale(Z, Z); g.translate(-Math.round(cam.x), -Math.round(cam.y));          // world drawing happens inside this shifted frame
+  taken.length = 0;
+  iso ? drawIso() : drawFlat();
+  drawChips(); drawLabels();
+  g.restore(); drawAmbient();                                              // light and confetti are drawn on the screen itself
+  if (st.won) drawWin();
+}
+function restart() { Object.assign(st, {x: S.spawn[0], y: S.spawn[1], has: false, won: false, steps: 0, dir: [0, 1], msg: 'Follow the arrow to the ' + kp.name.toLowerCase() + '.'}); anim.px = st.x; anim.py = st.y; hud(); }
+let last = 0;
+function frame(ms) {                                      // one animation frame: advance the clock, slide the player, redraw
+  const dt = Math.min((ms - last) / 1000 || 0, .1); last = ms; anim.t += dt;
+  const k = calm ? 1 : 1 - Math.pow(.0005, dt);           // ease towards the logical cell; game logic itself never waits for the animation
+  anim.px += (st.x - anim.px) * k; anim.py += (st.y - anim.py) * k;
+  const moving = Math.abs(st.x - anim.px) + Math.abs(st.y - anim.py) > .06;
+  anim.walk = moving && !calm ? anim.walk + dt * 16 : 0;  // walk cycle only runs while we are sliding between cells
+  draw(); requestAnimationFrame(frame);
+}
+const toggles = {p: () => st.prov = !st.prov, h: () => hc = !hc, m: () => calm = !calm, v: () => { iso = !iso; fitView(); }};
+const press = k => { if (k in toggles) { toggles[k](); hud(); } else if (k === 'r') restart(); };
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;     // let focused buttons work normally
+  const k = e.key.toLowerCase(), d = {w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1],
+    a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0]}[k];
+  if (d) { e.preventDefault(); move(...d); } else press(k);
+});
+[['bProv', 'p'], ['bHc', 'h'], ['bCalm', 'm'], ['bIso', 'v']].forEach(([id, k]) => document.getElementById(id).onclick = () => press(k));
+document.getElementById('again').onclick = restart;
+document.querySelectorAll('#pad button').forEach(b => b.onclick = () => move(...b.dataset.m.split(',').map(Number)));
+addEventListener('resize', () => { fitView(); draw(); });
+window.GAME = {state: st, spec: S, move, anim, get iso() { return iso; }, setIso(v) { iso = !!v; fitView(); hud(); },
+  playerScreen() { const [x, y] = playerXY(); return [(x - cam.x) * Z, (y - cam.y) * Z]; },
+  playerOnScreen() { const [x, y] = playerXY(); return x >= cam.x && x <= cam.x + cv.width / Z && y >= cam.y && y <= cam.y + cv.height / Z; }};
+hud(); requestAnimationFrame(frame);
+</script></html>

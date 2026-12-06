@@ -1,0 +1,20 @@
+model items (run 2): ['ceramic tiles', 'grey gas cylinder', 'brown tiled floor', 'metal window frame', 'blue painted wall', 'pink plastic container', 'metal pots', 'wooden broom', 'yellow window glass', 'metal shelves']
+confirmed by tester: ['red gas cylinder', 'metal window frame', 'pink plastic container', 'metal pots', 'wooden broom']
+build: ok | attempts: 1
+memory: My aunt's kitchen in Goa, with my aunt, the steel tiffin. It feels calm. There is the mango tree. There is the red gas cylinder, the metal window frame, the pink plastic container, the metal pots, the wooden broom.
+   from_memory text Aunt's kitchen
+   added_by_system None Courtyard
+   from_memory text Aunt
+   from_memory text Steel tiffin
+   from_memory text Mango tree
+   from_memory image Red gas cylinder
+   from_memory image Metal window frame
+   from_memory image Pink plastic container
+   from_memory image Metal pots
+   from_memory image Wooden broom
+change 'can the broom stand next to the gas cylinder' -> ok: Moved the wooden broom next to the red gas cylinder. | understood by: ollama gemma3 | op: {"op": "move", "target": "wooden-broom", "near": "red-gas-cylinder"} | 2s
+change 'there was a swing by the mango tree' -> ok: Added swing next to the mango tree. | understood by: ollama gemma3 | op: {"op": "add", "near": "mango-tree", "name": "swing"} | 2s
+change 'rename Courtyard to Back yard' -> ok: Renamed Courtyard to Back yard. | understood by: ollama gemma3 | op: {"op": "rename", "target": "area2", "name": "Back yard"} | 2s
+change 'remove the woven mat' -> not_understood: I didn't understand that change yet. Try: 'add a swing near the tree', 'move the radio next to the table', 'rename Garde | understood by: rules (model answer {"op": "remove", "target": "woven-mat"} failed the checks) | op: null | 2s
+change 'can the bicycle go near the window' -> ok: Added bicycle next to the metal window frame. | understood by: rules (model answer {"op": "move", "target": "metal-window-frame", "near": "bicycle"} failed the checks) | op: {"op": "add", "name": "bicycle", "near": "metal-window-frame"} | 2s
+exported results/real_model/workshop_game.html

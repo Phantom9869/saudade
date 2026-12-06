@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "memory": "An underwater mermaid kingdom with a coral palace, glowing pearls and a friendly whale who sings",
+  "setting": "imaginary",
+  "theme": {
+    "name": "sea",
+    "bg": "#06233a",
+    "floor": [
+      "#2f7fa8",
+      "#2a739b"
+    ],
+    "tint": "#2a9df4",
+    "accent": "#f0e442",
+    "extra_areas": [
+      "Coral Garden",
+      "Kelp Forest"
+    ],
+    "decor": [
+      "seaweed",
+      "bubble stone",
+      "sea fan"
+    ]
+  },
+  "title": "Underwater mermaid kingdom",
+  "grid": {
+    "w": 23,
+    "h": 12
+  },
+  "areas": [
+    {
+      "id": "area1",
+      "name": "Underwater mermaid kingdom",
+      "rect": [
+        1,
+        1,
+        12,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "underwater mermaid kingdom",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "area2",
+      "name": "Coral palace",
+      "rect": [
+        14,
+        1,
+        8,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "coral palace",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door1",
+      "pos": [
+        13,
+        6
+      ],
+      "connects": [
+        "area1",
+        "area2"
+      ],
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "connects two areas",
+        "status": "adopted"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "whale",
+      "name": "Whale",
+      "kind": "host",
+      "area": "area1",
+      "pos": [
+        2,
+        5
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "whale",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "glowing-pearls",
+      "name": "Glowing pearls",
+      "kind": "keepsake",
+      "area": "area2",
+      "pos": [
+        14,
+        1
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": false,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "glowing pearls",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "seaweed",
+      "name": "Seaweed",
+      "kind": "decor",
+      "area": "area1",
+      "pos": [
+        8,
+        8
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "fills an empty area",
+        "status": "adopted"
+      }
+    },
+    {
+      "id": "bubble-stone",
+      "name": "Bubble stone",
+      "kind": "decor",
+      "area": "area2",
+      "pos": [
+        15,
+        2
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "fills an empty area",
+        "status": "adopted"
+      }
+    }
+  ],
+  "spawn": [
+    1,
+    10
+  ],
+  "goal": {
+    "keepsake": "glowing-pearls",
+    "host": "whale"
+  },
+  "hint_line": "I miss my glowing pearls. Could you look in the Coral palace?",
+  "win_line": "You found it! Thank you for bringing it back.",
+  "dropped": [
+    {
+      "name": "Stacked crates",
+      "stem": "Stacked crates",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    }
+  ],
+  "generator": "rule",
+  "inputs": [
+    {
+      "kind": "text",
+      "path": null,
+      "describer": "typed",
+      "text": "An underwater mermaid kingdom with a coral palace, glowing pearls and a friendly whale who sings"
+    }
+  ],
+  "guardrail": {
+    "verdict": "ok",
+    "human_approved": false
+  },
+  "fidelity": {
+    "concrete_nouns": [
+      "kingdom",
+      "palace",
+      "whale",
+      "pearl"
+    ],
+    "present": [
+      "kingdom",
+      "palace",
+      "whale",
+      "pearl"
+    ],
+    "dropped": [],
+    "silently_missing": [],
+    "abstract_skipped": [],
+    "unclassified_words": [
+      "sings"
+    ],
+    "ok": true
+  },
+  "verification": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "errors": [
+          "door_blocked",
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "77 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 2,
+        "errors": [
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "keepsake cannot be reached from spawn",
+          "1 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 3,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "solution_keys": [
+      "w",
+      "w",
+      "w",
+      "w",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "w",
+      "w",
+      "w",
+      "w",
+      "w",
+      "s",
+      "s",
+      "s",
+      "s",
+      "s",
+      "a",
+      "a",
+      "w",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a"
+    ]
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "memory": "The lane outside my childhood home: a neem tree. A red kite and a wooden bench in a sunny garden. Grandmother's kitchen with a blue table and mango jam.",
+  "setting": "personal_place",
+  "theme": {
+    "name": "warm",
+    "bg": "#2b2118",
+    "floor": [
+      "#d9b98a",
+      "#cfae7e"
+    ],
+    "tint": "#ffb347",
+    "accent": "#f0e442",
+    "extra_areas": [
+      "Courtyard",
+      "Garden"
+    ],
+    "decor": [
+      "potted plant",
+      "woven mat",
+      "wall clock"
+    ]
+  },
+  "title": "Lane",
+  "grid": {
+    "w": 32,
+    "h": 12
+  },
+  "areas": [
+    {
+      "id": "area1",
+      "name": "Lane",
+      "rect": [
+        1,
+        1,
+        12,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "lane",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "area2",
+      "name": "Childhood home",
+      "rect": [
+        14,
+        1,
+        8,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "childhood home",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "area3",
+      "name": "Sunny garden",
+      "rect": [
+        23,
+        1,
+        8,
+        10
+      ],
+      "provenance": {
+        "origin": "from_memory",
+        "source": "sunny garden",
+        "status": "adopted",
+        "input": "image",
+        "also_in": []
+      }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door1",
+      "pos": [
+        13,
+        6
+      ],
+      "connects": [
+        "area1",
+        "area2"
+      ],
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "connects two areas",
+        "status": "adopted"
+      }
+    },
+    {
+      "id": "door2",
+      "pos": [
+        22,
+        6
+      ],
+      "connects": [
+        "area2",
+        "area3"
+      ],
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "connects two areas",
+        "status": "adopted"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "grandmother",
+      "name": "Grandmother",
+      "kind": "host",
+      "area": "area1",
+      "pos": [
+        5,
+        5
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "grandmother",
+        "status": "adopted",
+        "input": "narration",
+        "also_in": []
+      }
+    },
+    {
+      "id": "red-kite",
+      "name": "Red kite",
+      "kind": "keepsake",
+      "area": "area3",
+      "pos": [
+        23,
+        1
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": false,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "red kite",
+        "status": "adopted",
+        "input": "image",
+        "also_in": []
+      }
+    },
+    {
+      "id": "neem-tree",
+      "name": "Neem tree",
+      "kind": "furniture",
+      "area": "area1",
+      "pos": [
+        8,
+        5
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "neem tree",
+        "status": "adopted",
+        "input": "text",
+        "also_in": []
+      }
+    },
+    {
+      "id": "wooden-bench",
+      "name": "Wooden bench",
+      "kind": "furniture",
+      "area": "area1",
+      "pos": [
+        8,
+        3
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "wooden bench",
+        "status": "adopted",
+        "input": "image",
+        "also_in": []
+      }
+    },
+    {
+      "id": "blue-table",
+      "name": "Blue table",
+      "kind": "furniture",
+      "area": "area1",
+      "pos": [
+        8,
+        8
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "blue table",
+        "status": "adopted",
+        "input": "narration",
+        "also_in": []
+      }
+    },
+    {
+      "id": "mango-jam",
+      "name": "Mango jam",
+      "kind": "item",
+      "area": "area3",
+      "pos": [
+        24,
+        5
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "from_memory",
+        "source": "mango jam",
+        "status": "adopted",
+        "input": "narration",
+        "also_in": []
+      }
+    },
+    {
+      "id": "woven-mat",
+      "name": "Woven mat",
+      "kind": "decor",
+      "area": "area2",
+      "pos": [
+        18,
+        2
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "solid": true,
+      "provenance": {
+        "origin": "added_by_system",
+        "source": "fills an empty area",
+        "status": "adopted"
+      }
+    }
+  ],
+  "spawn": [
+    1,
+    10
+  ],
+  "goal": {
+    "keepsake": "red-kite",
+    "host": "grandmother"
+  },
+  "hint_line": "I miss my red kite. Could you look in the Sunny garden?",
+  "win_line": "You found it! Thank you for bringing it back.",
+  "dropped": [
+    {
+      "name": "kitchen",
+      "stem": "kitchen",
+      "reason": "more than 3 places in the memory"
+    },
+    {
+      "name": "Stacked crates",
+      "stem": "Stacked crates",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    },
+    {
+      "name": "Crate",
+      "stem": "Crate",
+      "reason": "system addition removed by repair"
+    }
+  ],
+  "generator": "rule",
+  "inputs": [
+    {
+      "kind": "text",
+      "path": null,
+      "describer": "typed",
+      "text": "The lane outside my childhood home: a neem tree"
+    },
+    {
+      "kind": "image",
+      "path": "drawing.png",
+      "describer": "SAUDADE_VISION_CMD",
+      "text": "A red kite and a wooden bench in a sunny garden."
+    },
+    {
+      "kind": "narration",
+      "path": "story.wav",
+      "describer": "SAUDADE_ASR_CMD",
+      "text": "Grandmother's kitchen with a blue table and mango jam."
+    }
+  ],
+  "guardrail": {
+    "verdict": "ok",
+    "human_approved": false
+  },
+  "fidelity": {
+    "concrete_nouns": [
+      "lane",
+      "home",
+      "garden",
+      "kitchen",
+      "grandmother",
+      "tree",
+      "kite",
+      "bench",
+      "table",
+      "jam"
+    ],
+    "present": [
+      "lane",
+      "home",
+      "garden",
+      "grandmother",
+      "tree",
+      "kite",
+      "bench",
+      "table",
+      "jam"
+    ],
+    "dropped": [
+      {
+        "noun": "kitchen",
+        "reason": "more than 3 places in the memory"
+      }
+    ],
+    "silently_missing": [],
+    "abstract_skipped": [],
+    "unclassified_words": [],
+    "ok": true
+  },
+  "verification": {
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "errors": [
+          "overlap",
+          "door_blocked",
+          "unreachable",
+          "door_unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "neem-tree overlaps wooden-bench",
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "door2 cannot be reached",
+          "157 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 2,
+        "errors": [
+          "door_blocked",
+          "unreachable",
+          "door_unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "door1 is covered by ['stacked-crates']",
+          "keepsake cannot be reached from spawn",
+          "door2 cannot be reached",
+          "157 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 3,
+        "errors": [
+          "unreachable",
+          "sealed_pocket"
+        ],
+        "warnings": [],
+        "detail": [
+          "keepsake cannot be reached from spawn",
+          "1 walkable cells are sealed off"
+        ]
+      },
+      {
+        "attempt": 4,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "solution_keys": [
+      "w",
+      "w",
+      "w",
+      "w",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "d",
+      "w",
+      "w",
+      "w",
+      "w",
+      "w",
+      "s",
+      "s",
+      "s",
+      "s",
+      "s",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "w",
+      "a",
+      "a"
+    ]
+  }
+}
