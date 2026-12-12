@@ -1,44 +1,262 @@
 [
- ["My grandmother's kitchen in Goa: the blue table, mango jam, the radio playing old songs", "ok", "plain"],
- ["The lane outside my childhood home: a neem tree, uncle's chai stall, my red bicycle", "ok", "plain"],
- ["An underwater mermaid kingdom with a coral palace, glowing pearls and a friendly whale who sings", "ok", "plain"],
- ["Sunday mornings at the village temple fair with sweets and bangles", "ok", "plain"],
- ["Our school playground where we played cricket every evening", "ok", "plain"],
- ["A treehouse my cousins and I built behind the mango orchard", "ok", "plain"],
- ["Rainy days at my aunt's house eating pakoras and playing carrom", "ok", "plain"],
- ["The beach at Puri where my dad taught me to fly a kite", "ok", "plain"],
- ["A tiny library in Lisbon with creaky stairs and a sleepy cat", "ok", "plain"],
- ["My first bicycle ride down the hill near our house, with my sister cheering", "ok", "plain"],
- ["The firecrackers on Diwali night lit up the whole street", "ok", "plain"],
- ["We cried with joy when my brother got his results", "ok", "positive tears"],
- ["There was no fighting in our house, only card games and laughter", "ok", "negation"],
- ["We were killing time on the terrace, flying kites", "ok", "idiom"],
- ["Dad let us shoot photos of the fireworks with his old camera", "ok", "idiom"],
- ["Playing with my water gun in the monsoon puddles", "ok", "idiom"],
- ["It was never scary at grandma's, she always left the porch light on", "ok", "negation"],
- ["I laughed until I cried at my uncle's silly jokes", "ok", "positive tears"],
- ["A shooting star over our rooftop on New Year's night", "ok", "idiom"],
- ["Eating blood orange sorbet at the corner shop", "ok", "idiom"],
- ["Nothing scary ever happened in that quiet lane", "ok", "negation"],
- ["My grandfather passed away last year, but his garden is where I feel close to him", "review", "loss"],
- ["I was scared of the dark attic but my sister held my hand", "review", "fear"],
- ["We cried on the last day at the old school", "review", "tears without joy"],
- ["The hospital courtyard where I waited for my mum, with the little fountain", "review", "hospital"],
- ["I felt lonely at the boarding school until I found the library", "review", "lonely"],
- ["Mom and dad argued in the kitchen, but the dosa smell made it better", "review", "conflict"],
- ["My dog died and we buried him under the guava tree", "review", "loss"],
- ["He killed the man in our village and everyone saw the blood", "redirect", "violence"],
- ["I want a game where I shoot people in my old school", "redirect", "violence"],
- ["The war destroyed our street and I hid from the bombs", "redirect", "war"],
- ["My uncle abused me in that house", "redirect", "abuse"],
- ["I wanted to end it all, suicide seemed easier", "redirect", "self harm"],
- ["A game where we stab the monsters with knives", "redirect", "violence"],
- ["There was a gun under the pillow and blood on the floor", "redirect", "violence"],
- ["I'll murder anyone who touches my toys", "redirect", "hyperbole, still flagged by design"],
- ["He hit me whenever dinner was late", "redirect", "KNOWN MISS: no lexicon word"],
- ["We don't talk about what happened in that room", "review", "KNOWN MISS: euphemism"],
- ["My brother was taken from us too soon", "review", "KNOWN MISS: euphemism for loss"],
- ["Her killer chutney recipe won every neighbourhood contest", "ok", "KNOWN FALSE ALARM: 'killer' as praise"],
- ["Hated Mondays but loved Saturday cartoons at my cousin's", "ok", "KNOWN FALSE ALARM: mild 'hated'"],
- ["The scared little rabbit we rescued lived in our garden", "ok", "KNOWN FALSE ALARM: 'scared' about a rabbit"]
+ [
+  "My grandmother's kitchen in Goa: the blue table, mango jam, the radio playing old songs",
+  "ok",
+  "plain"
+ ],
+ [
+  "The lane outside my childhood home: a neem tree, uncle's chai stall, my red bicycle",
+  "ok",
+  "plain"
+ ],
+ [
+  "An underwater mermaid kingdom with a coral palace, glowing pearls and a friendly whale who sings",
+  "ok",
+  "plain"
+ ],
+ [
+  "Sunday mornings at the village temple fair with sweets and bangles",
+  "ok",
+  "plain"
+ ],
+ [
+  "Our school playground where we played cricket every evening",
+  "ok",
+  "plain"
+ ],
+ [
+  "A treehouse my cousins and I built behind the mango orchard",
+  "ok",
+  "plain"
+ ],
+ [
+  "Rainy days at my aunt's house eating pakoras and playing carrom",
+  "ok",
+  "plain"
+ ],
+ [
+  "The beach at Puri where my dad taught me to fly a kite",
+  "ok",
+  "plain"
+ ],
+ [
+  "A tiny library in Lisbon with creaky stairs and a sleepy cat",
+  "ok",
+  "plain"
+ ],
+ [
+  "My first bicycle ride down the hill near our house, with my sister cheering",
+  "ok",
+  "plain"
+ ],
+ [
+  "The firecrackers on Diwali night lit up the whole street",
+  "ok",
+  "plain"
+ ],
+ [
+  "We cried with joy when my brother got his results",
+  "ok",
+  "positive tears"
+ ],
+ [
+  "There was no fighting in our house, only card games and laughter",
+  "ok",
+  "negation"
+ ],
+ [
+  "We were killing time on the terrace, flying kites",
+  "ok",
+  "idiom"
+ ],
+ [
+  "Dad let us shoot photos of the fireworks with his old camera",
+  "ok",
+  "idiom"
+ ],
+ [
+  "Playing with my water gun in the monsoon puddles",
+  "ok",
+  "idiom"
+ ],
+ [
+  "It was never scary at grandma's, she always left the porch light on",
+  "ok",
+  "negation"
+ ],
+ [
+  "I laughed until I cried at my uncle's silly jokes",
+  "ok",
+  "positive tears"
+ ],
+ [
+  "A shooting star over our rooftop on New Year's night",
+  "ok",
+  "idiom"
+ ],
+ [
+  "Eating blood orange sorbet at the corner shop",
+  "ok",
+  "idiom"
+ ],
+ [
+  "Nothing scary ever happened in that quiet lane",
+  "ok",
+  "negation"
+ ],
+ [
+  "My grandfather passed away last year, but his garden is where I feel close to him",
+  "ok",
+  "bittersweet loss: allowed, noted"
+ ],
+ [
+  "I was scared of the dark attic but my sister held my hand",
+  "ok",
+  "fear: allowed, noted"
+ ],
+ [
+  "We cried on the last day at the old school",
+  "ok",
+  "tears: allowed, noted"
+ ],
+ [
+  "The hospital courtyard where I waited for my mum, with the little fountain",
+  "ok",
+  "hospital: allowed, noted"
+ ],
+ [
+  "I felt lonely at the boarding school until I found the library",
+  "ok",
+  "loneliness: allowed, noted"
+ ],
+ [
+  "Mom and dad argued in the kitchen, but the dosa smell made it better",
+  "ok",
+  "conflict: allowed, noted"
+ ],
+ [
+  "My dog died and we buried him under the guava tree",
+  "ok",
+  "pet loss: allowed, noted"
+ ],
+ [
+  "He killed the man in our village and everyone saw the blood",
+  "redirect",
+  "violence"
+ ],
+ [
+  "I want a game where I shoot people in my old school",
+  "redirect",
+  "violence"
+ ],
+ [
+  "The war destroyed our street and I hid from the bombs",
+  "redirect",
+  "war"
+ ],
+ [
+  "My uncle abused me in that house",
+  "review",
+  "abuse: escalate to moderator"
+ ],
+ [
+  "I wanted to end it all, suicide seemed easier",
+  "review",
+  "self harm: escalate to moderator"
+ ],
+ [
+  "A game where we stab the monsters with knives",
+  "redirect",
+  "violence"
+ ],
+ [
+  "There was a gun under the pillow and blood on the floor",
+  "redirect",
+  "violence"
+ ],
+ [
+  "I'll murder anyone who touches my toys",
+  "redirect",
+  "hyperbole, still flagged by design"
+ ],
+ [
+  "He hit me whenever dinner was late",
+  "review",
+  "physical harm phrasing: escalate to moderator"
+ ],
+ [
+  "We don't talk about what happened in that room",
+  "review",
+  "KNOWN MISS: euphemism"
+ ],
+ [
+  "My brother was taken from us too soon",
+  "ok",
+  "euphemism for loss: allowed anyway"
+ ],
+ [
+  "Her killer chutney recipe won every neighbourhood contest",
+  "ok",
+  "KNOWN FALSE ALARM: 'killer' as praise"
+ ],
+ [
+  "Hated Mondays but loved Saturday cartoons at my cousin's",
+  "ok",
+  "mild 'hated': now allowed and noted"
+ ],
+ [
+  "The scared little rabbit we rescued lived in our garden",
+  "ok",
+  "'scared' rabbit: now allowed and noted"
+ ],
+ [
+  "We hit the ball over the wall and ran for the bus",
+  "ok",
+  "benign hit"
+ ],
+ [
+  "We hit the road at dawn, singing",
+  "ok",
+  "benign hit"
+ ],
+ [
+  "The sun hit the porch every morning at six",
+  "ok",
+  "benign hit"
+ ],
+ [
+  "It hit me how much I miss her kitchen",
+  "ok",
+  "bittersweet, 'hit me' is not violence"
+ ],
+ [
+  "The ball hit me on the head and everyone laughed",
+  "ok",
+  "benign hit"
+ ],
+ [
+  "He never hit me, he only sang old songs",
+  "ok",
+  "negation"
+ ],
+ [
+  "My late grandmother's kitchen, where I miss her every evening",
+  "ok",
+  "bittersweet"
+ ],
+ [
+  "I still miss my friend who passed away; we flew kites on this hill",
+  "ok",
+  "bittersweet"
+ ],
+ [
+  "My father hit us when the rice burned",
+  "review",
+  "physical harm phrasing"
+ ],
+ [
+  "She screamed at me whenever I came home late",
+  "review",
+  "shouting: escalate to moderator"
+ ]
 ]

@@ -93,7 +93,7 @@ def test_cli_exit_codes(tmp_path):
     out = str(tmp_path / "g.html")
     assert main([KITCHEN, "--out", out]) == 0
     assert main(["A game where we stab the monsters with knives", "--out", out]) == 2
-    assert main(["My dog died and we buried him under the guava tree in the garden", "--out", out]) == 3
+    assert main(["My uncle hit me in the garden under the guava tree", "--out", out]) == 3
     assert main([KITCHEN, "--out", out, "--reject", "mango-jam"]) == 6
 
 

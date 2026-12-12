@@ -59,8 +59,8 @@ def test_exporter_refuses_blocked_door(good, tmp_path):
 
 
 def test_exporter_refuses_unapproved_flagged_memory(good, tmp_path):
-    good["memory"] = "My grandmother died in the kitchen in Goa: the blue table, mango jam, the radio"
-    with pytest.raises(ExportRefused, match="human review"):
+    good["memory"] = "My grandmother hit me in the kitchen in Goa: the blue table, mango jam, the radio"
+    with pytest.raises(ExportRefused, match="moderator"):
         export_html(good, tmp_path / "bad.html")
 
 

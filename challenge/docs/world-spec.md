@@ -29,7 +29,7 @@ Coordinates are `[x, y]` grid cells, y down. Walkable = floor (inside an area, o
   "inputs": [{"kind": "text | image | video | narration", "path": "file name", "describer": "how it became text", "text": "..."}],
   "dropped": [{"name": "...", "stem": "...", "reason": "..."}],  // memory nouns that did not make it, with reasons
   // added by the pipeline:
-  "guardrail": {"verdict": "ok | review", "human_approved": false},
+  "guardrail": {"verdict": "ok | review", "human_approved": false, "rules": "guardrail_rules.json", "notes": ["passed away"]},
   "fidelity": {...}, "verification": {"passed": true, "attempts": [...], "solution_keys": ["w", "d", ...]}
 }
 ```

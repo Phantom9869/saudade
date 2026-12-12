@@ -27,8 +27,8 @@ What the sources agree on: a loop has an explicit, checkable goal; something ind
 | Adjustment | The repairer sees only the diagnostics and fixes the most basic failure family first | `repair.py` |
 | Bounded | At most 5 verify rounds; also stops early if the repairer changes nothing | `loop.py` |
 | Independent checker (maker/checker) | The sensors never ask the generator; the exporter re-verifies again | `verify.py`, `export.py` |
-| Guardrail / hook before the loop | Positive-memory check runs first, on every input's text, including descriptions of images, video and narration | `guardrail.py`, `loop.py` |
-| Human in the loop / handoff | Flagged memory waits for a person; a loop that does not converge escalates instead of shipping; the participant adopts or rejects each system addition | `loop.py`, `__main__.py` |
+| Guardrail / hook before the loop | Positive-memory check (rules in a JSON file, with a moderator-escalation level) runs first, on every input's text, including descriptions of images, video and narration | `guardrail.py`, `loop.py` |
+| Human in the loop / handoff | A memory escalated to a moderator waits for a person; a loop that does not converge escalates instead of shipping; the participant adopts or rejects each system addition | `loop.py`, `__main__.py` |
 | Memory ("spine") | A per-run attempt log (`--log`, JSON lines) and the `dropped` list in the spec | `loop.py` |
 | What is measured | Attempts to converge, error codes per attempt, fidelity (concrete memory nouns present or reported dropped), guardrail precision/recall on a small self-made set, test counts | `results/`, `docs`, tests |
 

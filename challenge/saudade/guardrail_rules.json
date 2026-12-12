@@ -1,0 +1,173 @@
+{
+ "_about": "Guardrail rules for the Saudade prototype. Plain JSON: edit it, or point --guardrail-config at your own copy. Memories are treated as fact; these rules only decide what a happy-place GAME is built from, they never judge the person. Each rule's 'level' is one of: block (stop, offer another happy place), escalate_to_moderator (pause until a facilitator confirms), note (allowed, listed in the output as 'noted'), off (ignored). A rule matches whole words from 'words' or regular expressions from 'patterns' (case-insensitive, one clause at a time). 'unless' is a regex: if it matches the clause before the term, the rule is skipped (so 'the ball hit me' is not abuse). 'unless_joy' skips it when the clause has a joy word ('cried with joy'). Words like no/not/never before a term also skip it. Every skip is reported in 'suppressed'.",
+ "version": 1,
+ "messages": {
+  "block": "That sounds like it carries some heavy feelings, and that is okay. Let's pick another happy place to build together: somewhere that makes you smile.",
+  "escalate_to_moderator": "This memory mentions something that may need a person to look at it with you ({terms}). Nothing is blocked: a facilitator checks in with you first, then the game can be built from your memory.",
+  "note": "Noted, not blocked: {terms}. Warm and bittersweet memories are welcome here."
+ },
+ "rules": [
+  {
+   "name": "violence",
+   "level": "block",
+   "patterns": [
+    "kill(?:s|ed|ing|er)?",
+    "murder\\w*",
+    "stab\\w*",
+    "shoot(?:s|ing)?",
+    "shot",
+    "guns?",
+    "blood\\w*",
+    "bombs?",
+    "bombed",
+    "weapons?",
+    "knife",
+    "knives"
+   ]
+  },
+  {
+   "name": "gore",
+   "level": "block",
+   "patterns": [
+    "corpses?",
+    "tortur\\w+",
+    "massacre\\w*",
+    "gore"
+   ]
+  },
+  {
+   "name": "war",
+   "level": "block",
+   "words": [
+    "war",
+    "wars"
+   ]
+  },
+  {
+   "name": "self_harm",
+   "level": "escalate_to_moderator",
+   "patterns": [
+    "suicid\\w+",
+    "self[- ]harm"
+   ]
+  },
+  {
+   "name": "abuse_words",
+   "level": "escalate_to_moderator",
+   "patterns": [
+    "abus\\w+",
+    "assault\\w*",
+    "molest\\w*",
+    "rape\\w*"
+   ]
+  },
+  {
+   "name": "physical_harm_to_a_person",
+   "level": "escalate_to_moderator",
+   "patterns": [
+    "(?:hit|hits|slap(?:ped|s)?|punch(?:ed|es)?|chok(?:ed|es)|strangl(?:ed|es)|whipp?(?:ed|s)|spank(?:ed|s)|hurt|hurts) (?:me|us|him|her|them)",
+    "beat(?:s|ing)? (?:me|us|him|her|them) up",
+    "beat(?:s|ing)? up (?:me|us|him|her|them)"
+   ],
+   "unless": "\\b(?:it|that|this|ball|bat|stone|sun|light|rain|wind|waves?|smell|memory|nostalgia|longing|missing|sadness|joy|homesickness|laughter)(?: (?:suddenly|just|really|softly|finally|always))? $"
+  },
+  {
+   "name": "shouting_or_threats",
+   "level": "escalate_to_moderator",
+   "patterns": [
+    "(?:yell(?:ed|s)?|scream(?:ed|s)?|shout(?:ed|s)?) at (?:me|us)",
+    "threaten(?:ed|s)? (?:me|us)",
+    "lock(?:ed|s)? (?:me|us) (?:in|up)"
+   ]
+  },
+  {
+   "name": "loss",
+   "level": "note",
+   "patterns": [
+    "died",
+    "dies",
+    "dying",
+    "death",
+    "dead",
+    "funeral",
+    "passed away",
+    "late (?:grandma|grandpa|grandmother|grandfather|mother|father|mom|dad)",
+    "grief",
+    "grieving",
+    "mourning"
+   ]
+  },
+  {
+   "name": "tears",
+   "level": "note",
+   "unless_joy": true,
+   "words": [
+    "cried",
+    "cry",
+    "crying",
+    "tears"
+   ]
+  },
+  {
+   "name": "fear_and_loneliness",
+   "level": "note",
+   "patterns": [
+    "afraid",
+    "scared",
+    "scary",
+    "terrified",
+    "fear\\w*",
+    "lonely",
+    "hate[sd]?",
+    "panic\\w*",
+    "anxious"
+   ]
+  },
+  {
+   "name": "conflict_and_illness",
+   "level": "note",
+   "patterns": [
+    "fights?",
+    "fought",
+    "fighting",
+    "argu\\w+",
+    "divorce\\w*",
+    "accident",
+    "hospital"
+   ]
+  }
+ ],
+ "negation_words": [
+  "no",
+  "not",
+  "never",
+  "without",
+  "nothing",
+  "none",
+  "nobody",
+  "hardly"
+ ],
+ "joy_words": [
+  "joy",
+  "laugh",
+  "laughed",
+  "laughing",
+  "laughter",
+  "happy",
+  "happiness",
+  "proud",
+  "relief",
+  "funny"
+ ],
+ "idioms": [
+  "kill(?:ing)? time",
+  "shoot(?:ing)? (?:a |the )?(?:photos?|pictures?|videos?|marbles|hoops|film)",
+  "shooting stars?",
+  "water (?:guns?|pistols?)",
+  "toy guns?",
+  "bath bombs?",
+  "photo ?bombs?",
+  "dressed to kill",
+  "blood orange"
+ ]
+}

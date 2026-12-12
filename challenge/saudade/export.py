@@ -27,7 +27,7 @@ def render_html(spec):
     if gr["verdict"] == "redirect":
         raise ExportRefused("memory failed the positive-memory guardrail")
     if gr["verdict"] == "review" and not spec.get("guardrail", {}).get("human_approved"):
-        raise ExportRefused("memory was flagged for human review and not approved")
+        raise ExportRefused("memory was escalated to a moderator and not approved")
     fid = fidelity.check(spec["memory"], spec)
     if not fid["ok"]:
         raise ExportRefused("nouns silently missing from the game: " + ", ".join(fid["silently_missing"]))

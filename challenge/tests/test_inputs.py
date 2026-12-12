@@ -102,7 +102,7 @@ def test_guardrail_context_rules_apply_to_descriptions(fake):
 
 
 def test_flagged_narration_needs_human_then_passes(tmp_path):
-    (tmp_path / "t.txt").write_text("My dog died and we buried him under the guava tree in the garden.")
+    (tmp_path / "t.txt").write_text("My uncle hit me in the garden under the guava tree.")
     parts = [describe("narration", tmp_path / "t.txt")]
     assert build(KITCHEN, RuleGenerator(), inputs=parts)["status"] == "needs_human"
     assert build(KITCHEN, RuleGenerator(), inputs=parts, approve_flagged=True)["status"] == "ok"

@@ -60,7 +60,7 @@ def test_build_change_and_game(server):
 
 
 def test_guardrail_needs_facilitator(server):
-    a = dict(ANSWERS, place="The hospital garden where my grandmother died")
+    a = dict(ANSWERS, place="The garden where my uncle hit me")
     r = json.loads(call(server + "/api/build", {"answers": a})[1])
     assert r["status"] == "needs_human"
     r = json.loads(call(server + "/api/build", {"answers": a, "facilitator_ok": True})[1])

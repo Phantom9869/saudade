@@ -54,8 +54,8 @@ def check_inputs(parts):
     verdicts = {r["verdict"] for _, r in results}
     verdict = "redirect" if "redirect" in verdicts else "review" if "review" in verdicts else "ok"
     pick = next((r for _, r in results if r["verdict"] == verdict and verdict != "ok"), results[0][1])
-    return {"verdict": verdict, "flags": flags, "suppressed": [s for _, r in results for s in r["suppressed"]],
-            "message": pick["message"]}
+    return {"verdict": verdict, "flags": flags, "notes": [{**n, "input": kind} for kind, r in results for n in r["notes"]],
+            "suppressed": [s for _, r in results for s in r["suppressed"]], "message": pick["message"]}
 
 
 def build(memory, generator, faults=False, reject=(), approve_flagged=False, repairer=repair, log=lambda rec: None,
@@ -82,7 +82,8 @@ def build(memory, generator, faults=False, reject=(), approve_flagged=False, rep
             return {"stage": "loop", "status": "escalated", "guardrail": gr, **again}
         spec, attempts = again["spec"], attempts + again["attempts"]
     tag_inputs(spec, parts)
-    spec["guardrail"] = {"verdict": gr["verdict"], "human_approved": approve_flagged}
+    spec["guardrail"] = {"verdict": gr["verdict"], "human_approved": approve_flagged, "rules": guardrail.active_name(),
+                         "notes": sorted({n["term"] for n in gr["notes"]})}
     spec["fidelity"] = fidelity.check(memory, spec)
     if not spec["fidelity"]["ok"]:
         return {"stage": "fidelity", "status": "fidelity_failed", "guardrail": gr, "spec": spec, "attempts": attempts}

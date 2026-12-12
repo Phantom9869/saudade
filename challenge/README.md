@@ -18,7 +18,8 @@ python -m saudade "My grandmother's kitchen in Goa: the blue table, mango jam, t
     --out game.html --json spec.json
 python -m saudade "..." --out game.html --inject-faults      # break the draft so the loop has work
 python -m saudade "..." --reject woven-mat                   # participant rejects a system addition
-python -m saudade "..." --approve-flagged                    # human confirms a memory flagged for review
+python -m saudade "..." --approve-flagged                    # a facilitator confirms a memory escalated to a moderator
+python -m saudade "..." --guardrail-config my_rules.json   # your own guardrail rules (JSON, see below)
 ```
 
 Open `game.html` directly in a browser (no server). Keys: WASD or arrows to walk, P toggles provenance (with the input each element came from), H high contrast, M calm mode (less motion), V flat / isometric view, R restart. Opening `game.html#iso` starts in the isometric view.
@@ -45,7 +46,7 @@ The spec is the same; only the drawing code changes (the game rules and the veri
 - Labels under objects try five spots around the sprite, keep clear of each other, the goal arrow and the player, and are skipped when nothing is free (the origin list under the buttons, shown with P, has every name).
 - Floors have a light texture per area (`planks`, `grass`, `pebbles`, `ripples`): from the optional `texture` field, otherwise guessed from the area's name. High contrast turns textures off.
 
-Exit codes: 0 ok, 2 guardrail redirect, 3 flagged and waiting for human, 4 loop escalated, 5 export refused / fidelity failed, 6 bad option, missing describer or LLM hook error.
+Exit codes: 0 ok, 2 guardrail redirect, 3 escalated to a moderator and waiting, 4 loop escalated, 5 export refused / fidelity failed, 6 bad option, bad guardrail config, missing describer or LLM hook error.
 
 ## Workshop page (for participants, not programmers)
 
@@ -71,7 +72,7 @@ Then open http://127.0.0.1:8765. One page, three steps:
    cannot fix it, the old world stays. Every change is logged with how it was understood, and elements carry
    `from_memory` (M), `added_by_system` (+) or `edited_by_participant` (Y) in the page and in the game.
 
-A memory flagged as tender (loss, hospital, ...) waits until "A facilitator has read this with me" is ticked, as in the
+A memory escalated to a moderator (harm to a person, self-harm; not loss or tears) waits until "A facilitator has read this with me" is ticked, as in the
 CLI. There is no peer-feedback box yet.
 
 ### Free models only
@@ -121,6 +122,27 @@ response format.
 
 CLI with a model: `python -m saudade "..." --image photo.jpg --provider groq` (or `ollama`), and
 `--narration story.m4a --provider groq` uses Whisper.
+
+### The guardrail is a config file
+
+The memory is treated as fact. The rules only decide what a happy-place *game* is built from, and they live in
+`saudade/guardrail_rules.json`, not in the code. A facilitator copies that file, edits it and runs with
+`--guardrail-config my_rules.json`; a broken file is an error (exit 6), never a silent fallback. Each rule has a `level`:
+
+| level | what happens | in the bundled rules |
+|---|---|---|
+| `block` | stop, offer another happy place (exit 2) | violence and weapons, gore, war |
+| `escalate_to_moderator` | pause for a human; nothing is blocked. The facilitator talks it through, then `--approve-flagged` (exit 3) | harm done to a person ("He hit me whenever dinner was late", "abused me", being yelled at or threatened), self-harm |
+| `note` | allowed, listed as "noted, not blocked", kept in the spec | loss and grief ("my late grandmother", "passed away"), tears, fear, loneliness, conflict, hospital |
+| `off` | rule ignored | |
+
+**Bittersweet is welcome**, following the mentor's guidance on discussion #14: "I don't think we should limit warm
+memories or even bittersweet ones". "My late grandmother's kitchen, where I miss her every evening" builds a game.
+
+Rules are literal `words` or regular `patterns`, applied one clause at a time, and are skipped (and the skip is
+reported under `suppressed`) after a negation ("never hit me"), inside an idiom ("killing time"), for `unless_joy`
+rules when the clause has a joy word ("cried with joy"), and per rule via `unless`. The personal-harm rule skips "it hit
+me how much I miss her", "the ball hit me", "the sun hit the porch" and "hit the road".
 
 ## Other inputs (image, video, narration)
 
@@ -193,4 +215,4 @@ Output goes through the same verifier, loop and exporter. Not tested against a r
 
 ## Known limits
 
-One layout template; plain rectangles for graphics; the extractor skips nouns inside verb clauses; the guardrail is a lexicon with three context rules and was scored only on a 42-sentence self-made set; area-level layout faults are detected but not repaired; no portfolio or peer-review module, no Pages workflow. Workshop page: the game still uses one layout and generic sprites, so a photo changes *what* is in the world, not how it looks; the change vocabulary is four edits (add, move, rename, remove); surfaces such as walls and floors are listed by the model but can't be placed; no audio recording in the page (CLI only); tried only in headless Chrome, never with real participants. Details are in the numbers printed by `python -m saudade.eval_guardrail`.
+One layout template; plain rectangles for graphics; the extractor skips nouns inside verb clauses; the guardrail is keyword/pattern rules in a JSON file (see above) and was scored only on a 52-sentence self-made set, partly written after the rules; area-level layout faults are detected but not repaired; no portfolio or peer-review module, no Pages workflow. Workshop page: the game still uses one layout and generic sprites, so a photo changes *what* is in the world, not how it looks; the change vocabulary is four edits (add, move, rename, remove); surfaces such as walls and floors are listed by the model but can't be placed; no audio recording in the page (CLI only); tried only in headless Chrome, never with real participants. Details are in the numbers printed by `python -m saudade.eval_guardrail`.
